@@ -467,6 +467,7 @@ html[data-theme="dark"] .badge.wip,
 .tile.tint-blindspot { --tint: 245, 176, 40; }
 .tile.tint-noted     { --tint: 168, 85, 247; }
 .tile.tint-keylume   { --tint: 20, 190, 230; }
+.tile.tint-braindance { --tint: 214, 222, 0; }
 
 /* F1 project page -> red accent in place of the site-wide blue, matching the tint-f1 glow above */
 body.page-f1 {
@@ -537,6 +538,28 @@ html[data-theme="dark"] body.page-keylume {
   --accent: #2bc0e6;
   --accent-soft: rgba(20, 190, 230, 0.2);
 }
+
+/* CN Braindance page -> neon yellow accent (from the app's HUD) matching the tint-braindance glow */
+body.page-braindance {
+  --blue: #5f5b00;
+  --blue-hover: #6e6a00;
+  --accent: #666200;
+  --accent-soft: rgba(214, 222, 0, 0.16);
+}
+html[data-theme="dark"] body.page-braindance {
+  --blue: #d8dc00;
+  --blue-hover: #eef00a;
+  --accent: #e6e80a;
+  --accent-soft: rgba(214, 222, 0, 0.18);
+}
+/* Dark text on the bright yellow button in dark mode */
+html[data-theme="dark"] body.page-braindance .btn-primary { color: #111114; }
+
+/* Row of phone screenshots */
+.phone-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 760px; margin: 0 auto; }
+.phone-row figure { margin: 0; }
+.phone-row img { width: 100%; height: auto; display: block; border-radius: var(--radius-md); }
+@media (max-width: 560px) { .phone-row { grid-template-columns: 1fr; max-width: 300px; } }
 
 /* ---------- Skills ---------- */
 .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
