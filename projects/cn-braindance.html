@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CN Braindance: 24/7 Briefing Machine · Chinmay Naringrekar</title>
+<meta name="description" content="CN Braindance is a personal morning-briefing machine running 24/7 on a 2017 ThinkPad with no GPU. It reads AI news, picks research papers that fit my GitHub projects, reviews those projects, and syncs my coursework, then delivers it as a phone web app, push alerts, and a local-model Discord bot.">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-braindance">
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">Chinmay Naringrekar</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="../index.html#apps">Apps</a></li>
+      <li><a href="../index.html#projects">ML Projects</a></li>
+      <li><a href="../index.html#dashboards">Dashboards</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div>
+  <div class="wrap"><p class="breadcrumb"><a href="../index.html">Portfolio</a> &nbsp;&rsaquo;&nbsp; CN Braindance</p></div>
+</div>
+
+<section class="p-hero">
+  <div class="wrap">
+    <p class="eyebrow">Local AI · Self-Hosted Automation</p>
+    <h1 class="display">CN Braindance</h1>
+    <p class="lede">A personal morning-briefing machine running 24/7 on an old laptop. Every morning it reads the last day of AI news, picks research papers that fit my own GitHub projects, reviews those projects, and syncs my coursework, then hands it all to my phone at 5 AM as a web app, push notifications, and a Discord bot.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://github.com/naringrekarchinmay/cn-braindance" target="_blank" rel="noopener">GitHub Repo</a>    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <figure class="viz-frame reveal">
+      <img src="assets/cn-braindance/hub-mac.png" alt="The CN Braindance home screen: five hexagon nodes for Research, News, Projects, Schedule, and System around a central sync-status diamond, with a top signal headline and a status panel showing CPU temperature, disk, uptime, and AI spend." width="1512" height="945" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">The hub: every module's count around a sync-status core, with live thermals and this month's AI spend.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-narrow">
+    <div class="prose reveal">
+      <p>The hardware is a 2017 ThinkPad X1 Yoga: an i5-7300U, 16 GB of RAM, no GPU, and a battery that lasts about an hour. Everything is built around what that machine can actually do, which made the interesting part a question of where each piece of work should run.</p>
+      <p>The answer is a split. Bulk, per-item work runs locally on the CPU through Ollama: Qwen3 1.7B summarizes every news article, and the Discord bot chats, extracts facts, and recalls memories with small local models. The steps that need more judgment, like the news editor pass, research picks, and project reviews, go through Hermes Agent to a cheap cloud model. Hermes sends roughly 4 to 8 thousand tokens of instructions per step, and at about 36 tokens per second of prompt processing on this CPU that would take minutes per step, so the cloud handles only those. The whole cloud bill comes to roughly $0.30 to $0.50 a month.</p>
+      <p>Some data never goes near a model. Canvas coursework and the class timetable are handled with plain code, and nothing schedule-related is ever sent to an LLM, local or cloud. The stock briefing shows prices and verbatim headlines because a small model summarizing them invented causes for price moves, so that step was taken out.</p>
+      <p>It is private by network rather than by login: the app is bound to localhost and published only inside a Tailscale tailnet over HTTPS, which is also what makes the installable iPhone app and its push notifications work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Modules</p>
+      <h2 class="headline">What it does.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">📰</div><h4>News</h4><p>13 RSS feeds, last 24 hours. Each article is summarized locally, then an editor pass merges duplicate coverage, drops off-topic items, ranks the rest, and writes a short "What to know".</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">📄</div><h4>Research</h4><p>arXiv searches tuned to my repos plus Hugging Face trending papers: five picked for my projects and three trending, each with why it matters to me. One tap saves the PDF and writes a deep brief with an experiment to try.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🗂️</div><h4>Projects</h4><p>A GitHub API snapshot of my public repos (commits, languages, README) turned into a status line, a concrete next step, and related papers for each one.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">📅</div><h4>Schedule</h4><p>Canvas assignments, quizzes, discussions, submission status, and announcements plus the weekly timetable, with push alerts 24 hours before a deadline and 30 minutes before class. No AI, and it never leaves the laptop.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🌡️</div><h4>System</h4><p>CPU temperature history, memory, disk, battery and AC power, every scheduled job's recent runs and logs, AI spend, and run-now buttons.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🤖</div><h4>Discord bot</h4><p>A chat bot with long-term memory that runs entirely on local models: it extracts facts automatically, recalls them by meaning, and also posts a weekday stock watchlist briefing with ±5% intraday alerts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="architecture">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Architecture</p>
+      <h2 class="headline">How it fits together.</h2>
+      <p class="lede">Sources on the left, scheduled jobs on the ThinkPad in the middle, delivery on the right. Cyan runs locally, yellow uses the cloud model, and red is private data that no model ever reads.</p>
+    </div>
+    <figure class="viz-frame reveal">
+      <a href="assets/cn-braindance/architecture.png" target="_blank" rel="noopener"><img src="assets/cn-braindance/architecture.png" alt="CN Braindance architecture diagram. Sources (RSS feeds, arXiv and Hugging Face, GitHub API, Canvas LMS API, Yahoo Finance) feed scheduled Python jobs on the ThinkPad. News, research, and project jobs use Hermes Agent, which calls DeepSeek through OpenRouter; article summaries and the Discord bot use Ollama on the CPU. Results go to local data, served through Tailscale to an iPhone home-screen app and a Mac browser, with Web Push through Apple Push and briefings to a private Discord server. The Canvas schedule path is plain code only." loading="lazy" width="3280" height="2020" style="width:100%;height:auto"></a>
+    </figure>
+    <p class="viz-note reveal">Click to open the full-size diagram. Morning run: 4:20 projects, 4:30 news, 4:40 research, 5:00 push notification.</p>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">The app</p>
+      <h2 class="headline">A look inside.</h2>
+      <p class="lede">A Cyberpunk-styled web app installed to the iPhone home screen, and the same screens in a Mac browser.</p>
+    </div>
+    <div class="phone-row reveal">
+      <figure><img src="assets/cn-braindance/hub-phone.jpg" alt="The hub on an iPhone." loading="lazy" width="780" height="1688"></figure>
+      <figure><img src="assets/cn-braindance/news-phone.jpg" alt="The news brief on an iPhone: a yellow What to know box with five bullets above ranked stories." loading="lazy" width="780" height="1688"></figure>
+      <figure><img src="assets/cn-braindance/schedule-phone.jpg" alt="The schedule on an iPhone, showing demo coursework." loading="lazy" width="488" height="1055"></figure>
+    </div>
+    <p class="viz-note reveal">Hub, news, and schedule on iPhone. The schedule screens use made-up courses; real coursework never leaves the laptop.</p>
+    <figure class="viz-frame reveal" style="margin-top:44px">
+      <img src="assets/cn-braindance/news-mac.png" alt="The News screen: a What to know summary and ranked, de-duplicated stories, each listing every source that covered it." loading="lazy" width="1512" height="945" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">News: a "What to know" summary and ranked, de-duplicated stories with every source.</p>
+    <figure class="viz-frame reveal" style="margin-top:32px">
+      <img src="assets/cn-braindance/research-mac.png" alt="The Research screen: paper cards, each with a line on which of my repos it is relevant to, a summary, authors, and buttons for the abstract and for saving the PDF with a deep brief." loading="lazy" width="1512" height="945" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">Research: papers matched to my repos, with why each one matters and a one-tap PDF and deep brief.</p>
+    <figure class="viz-frame reveal" style="margin-top:32px">
+      <img src="assets/cn-braindance/schedule-mac.png" alt="The Schedule screen with demo data: a day-by-day timeline of assignments, quizzes, and classes with submission status, plus announcements, recent changes, and reminder settings." loading="lazy" width="1512" height="945" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">Schedule (demo data): submission status, changes, announcements, and the class timetable.</p>
+    <figure class="viz-frame reveal" style="margin-top:32px">
+      <img src="assets/cn-braindance/system-mac.png" alt="The System screen flagging MORNING ALERT FAILED in red, with run-now buttons, service status, a CPU temperature chart, per-call AI spend, memory and disk, battery and power, and scheduled jobs." loading="lazy" width="1512" height="945" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">System: here flagging a real failed morning alert after a power outage.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Design decisions</p>
+      <h2 class="headline">Built for an old laptop.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><div><h4>Local where it's fast enough, cloud where it isn't</h4><p>Per-article summaries and the chat bot run on CPU models through Ollama. Agent steps with long instructions would take minutes each on this CPU, so only those go to a cheap cloud model.</p></div></div>
+      <div class="step reveal"><div class="step-num">02</div><div><h4>Laptop-only data stays laptop-only</h4><p>Canvas and the timetable are processed with plain code. Nothing schedule-related is ever sent to an LLM.</p></div></div>
+      <div class="step reveal"><div class="step-num">03</div><div><h4>Facts over vibes for money</h4><p>The stock briefing shows prices and verbatim headlines and never recommends trades, after a small model summarizing headlines invented causes.</p></div></div>
+      <div class="step reveal"><div class="step-num">04</div><div><h4>Built to survive sleep and power loss</h4><p>The app alerts by push and Discord the moment AC power drops. Jobs wait for Wi-Fi after resume, a failed feed keeps its last good data instead of vanishing or faking "new" items, and morning jobs refuse to fire at 7 PM after a long sleep.</p></div></div>
+      <div class="step reveal"><div class="step-num">05</div><div><h4>Private by network, not by login</h4><p>The server binds to localhost and is published only inside a Tailscale tailnet over HTTPS, which is also what lets iOS install it as an app and receive push.</p></div></div>
+      <div class="step reveal"><div class="step-num">06</div><div><h4>Scheduled like a server</h4><p>Every job is a systemd user timer with run history and logs, visible and re-runnable from the System screen.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">At a glance</p>
+      <h2 class="headline">Project details.</h2>
+    </div>
+    <dl class="spec reveal">
+      <div class="spec-row"><dt>What it is</dt><dd>A self-hosted personal briefing system: AI news, research papers, GitHub project reviews, and coursework, delivered at 5 AM</dd></div>
+      <div class="spec-row"><dt>Hardware</dt><dd>2017 ThinkPad X1 Yoga, i5-7300U, 16 GB RAM, no GPU, running Ubuntu 24/7</dd></div>
+      <div class="spec-row"><dt>Local models</dt><dd>Qwen3 1.7B (summaries and chat), Gemma3 4B (memory fact extraction), all-MiniLM (embeddings), all on CPU through Ollama</dd></div>
+      <div class="spec-row"><dt>Cloud model</dt><dd>Hermes Agent with no tools, calling DeepSeek through OpenRouter for the editor, research, and project steps, at about $0.004 per call</dd></div>
+      <div class="spec-row"><dt>Running cost</dt><dd>Roughly $0.30 to $0.50 a month in cloud calls</dd></div>
+      <div class="spec-row"><dt>Sources</dt><dd>13 AI news RSS feeds, arXiv, Hugging Face daily papers, the GitHub API, the Canvas LMS API, and Yahoo Finance</dd></div>
+      <div class="spec-row"><dt>Delivery</dt><dd>An installable web app over Tailscale HTTPS, Web Push notifications, and a Discord bot</dd></div>
+      <div class="spec-row"><dt>Scheduling</dt><dd>systemd user timers: projects 4:20, news 4:30, research 4:40, push 5:00; schedule every 15 minutes</dd></div>
+      <div class="spec-row"><dt>License</dt><dd>MIT. A fan project styled after the <em>Cyberpunk 2077</em> HUD; not affiliated with CD PROJEKT RED</dd></div>
+    </dl>
+    <div class="chips reveal" style="margin-top:44px">
+      <span class="chip">Python</span>
+      <span class="chip">Ollama</span>
+      <span class="chip">Qwen3</span>
+      <span class="chip">Hermes Agent</span>
+      <span class="chip">OpenRouter</span>
+      <span class="chip">systemd</span>
+      <span class="chip">Tailscale</span>
+      <span class="chip">Web Push</span>
+      <span class="chip">PWA</span>
+      <span class="chip">Discord</span>
+      <span class="chip">SQLite</span>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div class="wrap reveal">
+    <h2 class="headline">Want the full story?</h2>
+    <p class="lede" style="margin-top:14px">Read the source, the systemd units, and the setup notes on GitHub.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-primary" href="https://github.com/naringrekarchinmay/cn-braindance" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="pager reveal">
+      <a href="keylume.html"><span class="label">&larr; Previous</span><span class="title">Keylume: macOS Keyboard Configurator</span></a>
+      <a class="next" href="blindspot-ai.html"><span class="label">Next &rarr;</span><span class="title">BlindSpot AI</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>&copy; 2026 Chinmay Naringrekar. Designed and built with plain HTML, CSS &amp; JavaScript on GitHub Pages.</span>
+    <span><a href="mailto:naringrekarchinmay@gmail.com">Email</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/chinmay-naringrekar">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="https://github.com/naringrekarchinmay">GitHub</a></span>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
