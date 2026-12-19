@@ -468,6 +468,7 @@ html[data-theme="dark"] .badge.wip,
 .tile.tint-noted     { --tint: 168, 85, 247; }
 .tile.tint-keylume   { --tint: 20, 190, 230; }
 .tile.tint-braindance { --tint: 214, 222, 0; }
+.tile.tint-ripple    { --tint: 226, 64, 26; }
 
 /* F1 project page -> red accent in place of the site-wide blue, matching the tint-f1 glow above */
 body.page-f1 {
@@ -538,6 +539,23 @@ html[data-theme="dark"] body.page-keylume {
   --accent: #2bc0e6;
   --accent-soft: rgba(20, 190, 230, 0.2);
 }
+
+/* Ripple page -> vermilion accent from the Ripple dashboard, matching the tint-ripple glow */
+body.page-ripple {
+  --blue: #b8300d;
+  --blue-hover: #a02a0b;
+  --accent: #b8300d;
+  --accent-soft: rgba(226, 64, 26, 0.14);
+  --link: #b8300d;
+}
+html[data-theme="dark"] body.page-ripple {
+  --blue: #ff6a45;
+  --blue-hover: #ff8462;
+  --accent: #ff6a45;
+  --accent-soft: rgba(255, 90, 50, 0.2);
+  --link: #ff6a45;
+}
+html[data-theme="dark"] body.page-ripple .btn-primary { color: #111418; }
 
 /* CN Braindance page -> neon yellow accent (from the app's HUD) matching the tint-braindance glow */
 body.page-braindance {
