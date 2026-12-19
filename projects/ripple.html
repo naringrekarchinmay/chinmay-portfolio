@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ripple: What Subway Disruptions Cost Riders · Chinmay Naringrekar</title>
+<meta name="description" content="Ripple measures every unplanned NYC subway disruption in rider-hours instead of incident counts. It turns 124,177 service alerts into structured events with AI, routes riders through the network, predicts how big a new disruption will get from its first alert, and checks itself against the MTA's own journey-time metrics.">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-ripple">
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">Chinmay Naringrekar</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="../index.html#apps">Apps</a></li>
+      <li><a href="../index.html#projects">ML Projects</a></li>
+      <li><a href="../index.html#dashboards">Dashboards</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div>
+  <div class="wrap"><p class="breadcrumb"><a href="../index.html">Portfolio</a> &nbsp;&rsaquo;&nbsp; Ripple</p></div>
+</div>
+
+<section class="p-hero">
+  <div class="wrap">
+    <p class="eyebrow">Transit Analytics · Machine Learning · AI</p>
+    <h1 class="display">Ripple</h1>
+    <p class="lede">What every subway disruption costs riders. Ripple measures each unplanned disruption on the New York City subway in rider-hours instead of counting incidents, so a signal failure at 8 am no longer counts the same as one at 2 am.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://naringrekarchinmay.github.io/ripple/" target="_blank" rel="noopener">Live demo</a>
+      <a class="btn btn-ghost" href="https://github.com/naringrekarchinmay/ripple" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <figure class="viz-frame reveal" style="background:#000">
+      <video controls playsinline preload="metadata" poster="assets/ripple/film-poster.jpg" width="1920" height="1080" style="width:100%;height:auto;display:block;color:#fff">
+        <source src="assets/ripple/ripple-launch-film.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="assets/ripple/ripple-launch-film.mp4" style="color:#fff">Download the launch film</a>.
+      </video>
+    </figure>
+    <p class="viz-note reveal">The 89-second launch film, built from the real dashboard. The voiceover is synthetic, generated on-device with the open-source Kokoro model.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-narrow">
+    <div class="prose reveal">
+      <p>Transit reliability is usually reported in trains and incidents: how many delays, how many late arrivals. That treats every disruption alike. A signal failure on a trunk line at the morning peak and one on a quiet branch overnight both count as one, even though one strands tens of thousands of people and the other barely anyone.</p>
+      <p>Ripple counts riders instead. It takes every unplanned subway disruption in MTA open data since April 2020, works out which riders were on the affected part of the network at that hour, and prices each disruption in <strong>rider-hours lost</strong>. Ranked that way, the priority list reorders. Signal and switch failures are 13% of disruptions in 2026 but 32% of the time riders lose, because they strike trunk lines at rush hour and last about three times as long as the most common cause.</p>
+      <p>The hard part is that service alerts are free text written for riders, not for analysis. Claude labelled a stratified sample of 3,947 alerts for cause, severity, location and direction, and a lightweight classifier trained on those labels reads all 124,177 of them. A parser places each one on the schedule's network, and the MTA's origin-destination estimates, routed by shortest path, say who was riding through it.</p>
+      <p>Every estimate is labelled as one. The delay each rider suffers is an assumption, so the ranking is tested under seven different versions of it, and the totals are checked against the MTA's own published measure of extra journey time. Ripple is an independent project built only on public data. It is not an MTA product and does not represent the MTA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Highlights</p>
+      <h2 class="headline">What it does.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🚇</div><h4>Riders, not incidents</h4><p>Each disruption is priced by the riders exposed to it: 10.3 million origin-destination rows routed over 179,772 station pairs on the published schedule, scaled to each day's actual ridership.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🤖</div><h4>AI reads the alerts</h4><p>Claude labels a sample of alerts, and a TF-IDF and logistic regression classifier distilled from those labels agrees with Claude on 92.4% of held-out alerts. Hand-written keyword rules manage 69%.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">⏱️</div><h4>Sized from the first alert</h4><p>Paste a new alert and a gradient-boosted model predicts how long it will last, how many riders are in its path and how it ranks against every 2026 disruption, all running in the browser.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🗺️</div><h4>Replay any disruption</h4><p>Pick one of the year's costliest disruptions and watch the delay spread along the affected lines, with the trips that ran through it and the official alerts playing in order.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">📉</div><h4>What the alerts miss</h4><p>A second model sets expected entries for every station every day. Station-days that fall well short are matched to alerts, and 32% of them have no matching alert at all.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">💬</div><h4>Ask in plain English</h4><p>Claude answers questions with tool calls over every 2026 disruption, the rankings and the models, and writes the weekly brief from the same figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <figure class="viz-frame reveal" style="background:#0f1417">
+      <img src="assets/ripple/hero.jpg" alt="Ripple's opening screen: the headline 'Signal failures are 13% of subway disruptions but 32% of the time riders lose' beside a dark map of New York City whose subway segments are drawn thicker and hotter where more rider-hours were lost, with callouts for 74 St-Broadway, Queens Plaza and Grand Central-42 St, and a box for sizing a new alert." width="2880" height="1800" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">The opening screen. Line thickness and colour show rider-hours lost by segment at the selected hour, and the map plays through a weekday.</p>
+    <figure class="viz-frame reveal" style="background:#0f1417;margin-top:44px">
+      <img src="assets/ripple/causes.jpg" alt="Two charts. On the left, a slope chart from share of incidents to share of rider-hours: signals and switches rise from 13% to 32%. On the right, a scatter of incidents against rider-hours per incident: weather is costly but rare, train mechanical is common but cheap, and signals and switches are both frequent and costly, at 2,455 incidents and 895 rider-hours each." loading="lazy" width="2480" height="1192" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">Why signals top the list: weather costs more per incident but is rare, train faults are common but short, and signal failures are both frequent and costly.</p>
+    <figure class="viz-frame reveal" style="background:#0f1417;margin-top:44px">
+      <img src="assets/ripple/replay.jpg" alt="The replay view: a list of 2026's costliest disruptions on the left, and on the right a map of the May 20 signal failure on the E, F, M and R lines with the delay glowing along Queens Boulevard, a timeline of official alerts below it, and running totals of riders and rider-hours." loading="lazy" width="2688" height="1526" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">The replay of the May 20 signal failure on the E, F, M and R: about 4.9 hours and an estimated 39,000 rider-hours, the year's costliest disruption.</p>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Results</p>
+      <h2 class="headline">What the numbers say.</h2>
+      <p class="lede">2026 figures cover January 1 to November 29. Rider-hours are model estimates; each model is measured against a simple baseline on the same data.</p>
+    </div>
+    <table class="result-table reveal">
+      <thead>
+        <tr><th>Measure</th><th>Ripple</th><th>Comparison</th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight"><td>Signal failures' share of rider-hours lost</td><td>32%</td><td>13% of disruptions</td></tr>
+        <tr><td>Rider-hours per signal failure</td><td>895</td><td>181 per train mechanical fault (4.9&times;)</td></tr>
+        <tr><td>Rider-hours from the worst 10% of disruptions</td><td>57%</td><td>of an estimated 6.9 million in total</td></tr>
+        <tr><td>Change on 2025, same period</td><td>+10% rider-hours</td><td>+1.6% disruptions</td></tr>
+        <tr class="highlight"><td>Cause classifier agreement with Claude</td><td>92.4%</td><td>69% for keyword rules</td></tr>
+        <tr><td>Station found, direction found</td><td>84%, 91%</td><td>against Claude's labels</td></tr>
+        <tr><td>Duration model, mean error</td><td>21.7 min</td><td>22.1 for cause and severity median, 24.9 for status median</td></tr>
+        <tr><td>Long-disruption detection (over 45 min)</td><td>AUC 0.80</td><td>0.77 baseline</td></tr>
+        <tr><td>Expected ridership, error per station-day</td><td>7.3%</td><td>11.9% for "same day last week"</td></tr>
+        <tr class="highlight"><td>Month-to-month link to the MTA's journey-time metric</td><td>0.34 correlation</td><td>line and month effects removed, 1,083 line-months</td></tr>
+      </tbody>
+    </table>
+    <p class="viz-note reveal">The signal ranking holds under all seven delay assumptions tested, at 28.5% to 33.1% of rider-hours. Ripple's total is about one-seventh of the MTA's total excess journey time by design: it counts only time traced to logged, unplanned disruptions, not crowding, slow zones or planned work.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Approach</p>
+      <h2 class="headline">How it was built.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><div><h4>Collect</h4><p>Pull service alerts, origin-destination estimates, hourly and daily ridership, station references and journey-time metrics from data.ny.gov through the Socrata API, plus the GTFS schedule and daily weather.</p></div></div>
+      <div class="step reveal"><div class="step-num">02</div><div><h4>Label with AI</h4><p>Have Claude label a stratified sample of 3,947 alerts for cause, severity, planned or unplanned, location and direction, then distil a classifier from those labels so every alert can be read cheaply and repeatably.</p></div></div>
+      <div class="step reveal"><div class="step-num">03</div><div><h4>Build events</h4><p>Group alert updates into one event per disruption, end each at the first "resumed" update, take the worst severity it reached, and refine vague first-alert causes from later updates. Planned work and special events are excluded.</p></div></div>
+      <div class="step reveal"><div class="step-num">04</div><div><h4>Route riders</h4><p>Build a route-platform graph from the GTFS schedule, compute shortest paths for 179,772 station pairs, and turn the October 2025 origin-destination estimates into riders per line, direction and stop for every hour and day type.</p></div></div>
+      <div class="step reveal"><div class="step-num">05</div><div><h4>Price each disruption</h4><p>Riders passing the incident lose 2 to 15 minutes depending on severity, others on the line lose 30% of that, over the disruption's duration, scaled to that day's ridership. Single-update alerts get a predicted duration.</p></div></div>
+      <div class="step reveal"><div class="step-num">06</div><div><h4>Model</h4><p>Train a LightGBM duration model on first-alert features before July 2025 and test it on 22,285 later disruptions, and a station-day ridership model on 2023 to 2025, each against simple baselines.</p></div></div>
+      <div class="step reveal"><div class="step-num">07</div><div><h4>Stress-test and validate</h4><p>Rerun the ranking under seven delay assumptions, and compare Ripple with the MTA's Customer Journey-Focused Metrics line by line and month by month, with each line's usual level and each month's citywide swing removed.</p></div></div>
+      <div class="step reveal"><div class="step-num">08</div><div><h4>Ship the dashboard</h4><p>A static page in plain HTML, CSS and ES modules with deck.gl maps. The classifier, parser and duration model are ported to JavaScript and checked against Python, so triage runs in the browser, and Claude adds alert parsing, Ask Ripple and the brief where live AI is available.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="wrap">
+    <figure class="viz-frame reveal" style="background:#0f1417">
+      <img src="assets/ripple/pipeline.jpg" alt="Three steps in sequence: read the cause, with 92.4% agreement with Claude; find the place, with the same station as Claude in 84% of alerts; and predict how long, with half of later disruptions within 8 minutes." loading="lazy" width="2704" height="514" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">The three models that size a new alert, as the dashboard explains them.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">At a glance</p>
+      <h2 class="headline">Project details.</h2>
+    </div>
+    <dl class="spec reveal">
+      <div class="spec-row"><dt>Question</dt><dd>What does each unplanned subway disruption cost riders, and where should reliability work start?</dd></div>
+      <div class="spec-row"><dt>Data</dt><dd>MTA open data on data.ny.gov: Service Alerts, Subway Origin-Destination Ridership Estimates, Hourly and Daily Ridership, Customer Journey-Focused Metrics, Stations, Paths; the GTFS schedule; Open-Meteo weather</dd></div>
+      <div class="spec-row"><dt>Scale</dt><dd>124,177 alert events from April 2020 to November 2026; 10.3 million origin-destination rows; 18,300 unplanned disruptions in 2026</dd></div>
+      <div class="spec-row"><dt>AI</dt><dd>Claude for alert labelling, live alert parsing, Ask Ripple with tool calls, and the written brief</dd></div>
+      <div class="spec-row"><dt>Models</dt><dd>TF-IDF and logistic regression cause and severity classifiers · LightGBM duration model · LightGBM station-day ridership model</dd></div>
+      <div class="spec-row"><dt>Validation</dt><dd>Time-based backtests against simple baselines; seven-scenario sensitivity test; comparison with the MTA's own journey-time metric</dd></div>
+      <div class="spec-row"><dt>Headline finding</dt><dd>Signal and switch failures are 13% of disruptions but 32% of rider-hours lost, first under every assumption tested</dd></div>
+      <div class="spec-row"><dt>Status</dt><dd>Complete; independent analysis of public data, not affiliated with or endorsed by the MTA</dd></div>
+    </dl>
+    <div class="chips reveal" style="margin-top:44px">
+      <span class="chip">Python</span>
+      <span class="chip">Pandas</span>
+      <span class="chip">DuckDB</span>
+      <span class="chip">Scikit-learn</span>
+      <span class="chip">LightGBM</span>
+      <span class="chip">NetworkX</span>
+      <span class="chip">Claude</span>
+      <span class="chip">deck.gl</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">Socrata API</span>
+      <span class="chip">GTFS</span>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div class="wrap reveal">
+    <h2 class="headline">Try it yourself.</h2>
+    <p class="lede" style="margin-top:14px">The live demo runs the maps, charts, replay and in-browser triage. The code, data pipeline and method notes are on GitHub.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:28px">
+      <a class="btn btn-primary" href="https://naringrekarchinmay.github.io/ripple/" target="_blank" rel="noopener">Live demo</a>
+      <a class="btn btn-ghost" href="https://github.com/naringrekarchinmay/ripple" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="pager reveal">
+      <a href="staten-island-otp.html"><span class="label">&larr; Previous</span><span class="title">Staten Island Railway OTP Forecasting</span></a>
+      <a class="next" href="nyc-ems-slow-response.html"><span class="label">Next &rarr;</span><span class="title">Predicting Slow NYC EMS Response Risk</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>&copy; 2026 Chinmay Naringrekar. Designed and built with plain HTML, CSS &amp; JavaScript on GitHub Pages.</span>
+    <span><a href="mailto:naringrekarchinmay@gmail.com">Email</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/chinmay-naringrekar">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="https://github.com/naringrekarchinmay">GitHub</a></span>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
