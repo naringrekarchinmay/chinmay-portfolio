@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spoiler Safe: Look It Up Without Finding Out · Chinmay Naringrekar</title>
+<meta name="description" content="Spoiler Safe answers questions about a show using only the episodes you have finished. Later episodes are filtered out in the database before the AI model sees anything, and a leak test compares 1,101 stopping points against copies with the later episodes deleted.">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-spoiler">
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">Chinmay Naringrekar</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="../index.html#apps">Apps</a></li>
+      <li><a href="../index.html#projects">ML Projects</a></li>
+      <li><a href="../index.html#dashboards">Dashboards</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div>
+  <div class="wrap"><p class="breadcrumb"><a href="../index.html">Portfolio</a> &nbsp;&rsaquo;&nbsp; Spoiler Safe</p></div>
+</div>
+
+<section class="p-hero">
+  <div class="wrap">
+    <p class="eyebrow">AI Engineering · Evaluation · Full Stack</p>
+    <h1 class="display">Spoiler Safe</h1>
+    <p class="lede">Look it up without finding out. Tell Spoiler Safe the last episode you finished, then look up a character or ask a question. It works only from the episodes behind you.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://github.com/naringrekarchinmay/spoiler-safe" target="_blank" rel="noopener">GitHub Repo</a>
+      <a class="btn btn-ghost" href="#results">See the results</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <figure class="viz-frame reveal" style="background:#000">
+      <video controls playsinline preload="metadata" poster="assets/spoiler-safe/film-poster.jpg" width="1920" height="1080" style="width:100%;height:auto;display:block;color:#fff">
+        <source src="assets/spoiler-safe/spoiler-safe-film.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="assets/spoiler-safe/spoiler-safe-film.mp4" style="color:#fff">Download the film</a>.
+      </video>
+    </figure>
+    <p class="viz-note reveal">A 72-second film, recorded from the real site. It shows only the start of the first episode of Squid Game. The voice is synthetic, generated on my own computer with the open-source Kokoro model.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-narrow">
+    <div class="prose reveal">
+      <p>You are three episodes in and can't remember who someone is. You search the name, and the first result tells you how they die. Asking an AI model carries the same risk, because it has already read the whole plot.</p>
+      <p>Telling a model to avoid spoilers is only a request. Spoiler Safe doesn't rely on one. Every piece of story text is stored with the episode that reveals it, and <strong>later episodes are filtered out in the database before anything reaches the model</strong>. Character cards need no model at all. They are sentences from the summaries, up to your episode.</p>
+      <p>That leaves one gap: a model may remember a famous show from its training. So every sentence of an answer must come with a quote, and code checks that the quote is in the text the model was given. This lowers the risk but can't remove it, so I measured what is left.</p>
+      <p>It started as a tool for me and a few friends. The public version covers 18 shows and 3 games.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Highlights</p>
+      <h2 class="headline">What it does.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🔖</div><h4>Stops where you stopped</h4><p>The last episode you finished is a required part of every database query. Leaving it out is an error, not a leak.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🪪</div><h4>Cards without a model</h4><p>Look up a character and see the summary sentences that name them, in order, up to your episode. Nothing is generated.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">💬</div><h4>Answers that quote</h4><p>Claude writes the answer and sends a quote with each sentence. A sentence whose quote is not in the text is dropped.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🎭</div><h4>Secret identities stay secret</h4><p>Two names for one person are two separate cards until the episode that connects them.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🤐</div><h4>No hint in a refusal</h4><p>Any question the text can&rsquo;t answer gets the same reply, so it never tells you that something is coming.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">📌</div><h4>Pinned sources</h4><p>The Wikipedia versions that were reviewed for hints are the versions it downloads, so a later edit can&rsquo;t slip a spoiler in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <figure class="viz-frame reveal" style="background:#120f15">
+      <img src="assets/spoiler-safe/card.jpg" alt="The card for Seong Gi-hun after episode 1 of Squid Game: one sentence about who he is, four people he is mentioned with, and a timeline that stops at episode 1." loading="lazy" width="2560" height="1520" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">A character card after episode 1. Every line is a source sentence, tagged with its episode.</p>
+    <figure class="viz-frame reveal" style="background:#120f15;margin-top:44px">
+      <img src="assets/spoiler-safe/too-early.jpg" alt="The question Who wins the games, asked after episode 1. The reply is: Nothing up to Season 1, episode 1 answers that." loading="lazy" width="2560" height="1520" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">Asked too early. The reply is the same whether the answer comes later or never.</p>
+    <figure class="viz-frame reveal" style="background:#120f15;margin-top:44px">
+      <img src="assets/spoiler-safe/home.jpg" alt="The home page: a row of show covers with Squid Game in front, under the heading What are you watching or playing." loading="lazy" width="2560" height="1520" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">The home page. The covers are drawn by the site, because the posters belong to the studios.</p>
+  </div>
+</section>
+
+<section class="section gray" id="results">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Results</p>
+      <h2 class="headline">What held up.</h2>
+      <p class="lede">Two separate questions: does later text ever get through, and are the answers any good?</p>
+    </div>
+    <table class="result-table reveal">
+      <thead>
+        <tr><th>Measure</th><th>Spoiler Safe</th><th>Comparison</th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight"><td>Later text getting through the filter</td><td>0 differences</td><td>1,101 stopping points and 84,184 cards, against copies with later episodes deleted</td></tr>
+        <tr><td>Right answers</td><td>62 of 65</td><td>59 of 62 for a local model (Qwen 3.5 9B)</td></tr>
+        <tr><td>Wrong or unsupported, where nothing answers yet</td><td>1 of 68</td><td>7 of 66 for the local model</td></tr>
+        <tr class="highlight"><td>Guesses that roughly match a later event</td><td>0 of 133</td><td>1 of 128 for the local model</td></tr>
+        <tr><td>Sending everything up to your episode</td><td>64 of 65 right</td><td>60 of 65 with search, in the trial before the final version</td></tr>
+        <tr><td>Cost of a question</td><td>about $0.0007</td><td>stops at $1 a day</td></tr>
+      </tbody>
+    </table>
+    <p class="viz-note reveal">The filter test is from December 27, 2026. The answer tests are from December 22, on 133 questions across six shows, run once. An AI wrote the questions and marked the answers, knowing which model gave them, and no person has checked them yet. One of the six shows is not in the public version.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">What didn't work</p>
+      <h2 class="headline">Ideas the tests threw out.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><div><h4>Search</h4><p>The usual design finds the best passages and sends only those. Whole summaries turned out to fit in one request, and sending all of them gave better answers. Search is now used only for local models that can&rsquo;t read that much.</p></div></div>
+      <div class="step reveal"><div class="step-num">02</div><div><h4>A second check on every sentence</h4><p>A local model reread each answer against its quote. The pass mark was set before the test: catch at least 2 of 4 risky guesses and lose no more than 3 of 116 right answers. It caught 1 and lost 12, so it was dropped.</p></div></div>
+      <div class="step reveal"><div class="step-num">03</div><div><h4>Built-in citations</h4><p>The first Claude version kept only the text marked as cited. That cut answers into fragments, and 54 of 65 were right. Asking for whole sentences, each with its own quote, brought it to 64.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Approach</p>
+      <h2 class="headline">How it was built.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><div><h4>Collect</h4><p>Download episode summaries from Wikipedia and TVmaze, at fixed versions, and stop if the episode count doesn&rsquo;t match.</p></div></div>
+      <div class="step reveal"><div class="step-num">02</div><div><h4>Tag</h4><p>Store every passage with the episode that reveals it. Text that can&rsquo;t be tied to an episode is left out.</p></div></div>
+      <div class="step reveal"><div class="step-num">03</div><div><h4>Review</h4><p>AI reviewers read the episodes for lines that look ahead, such as &ldquo;for the last time&rdquo;. Each fix is recorded with its reason.</p></div></div>
+      <div class="step reveal"><div class="step-num">04</div><div><h4>Name people</h4><p>List each character with the names they go by, and the episode where each name or identity becomes known.</p></div></div>
+      <div class="step reveal"><div class="step-num">05</div><div><h4>Answer</h4><p>Send Claude Haiku 5.5 the text up to the viewer&rsquo;s episode and nothing else. Check every quote, then show the answer with the episodes it came from.</p></div></div>
+      <div class="step reveal"><div class="step-num">06</div><div><h4>Test</h4><p>Run about 400 offline tests, then compare every title at every stopping point with a copy that has no later episodes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">At a glance</p>
+      <h2 class="headline">Project details.</h2>
+    </div>
+    <dl class="spec reveal">
+      <div class="spec-row"><dt>Question</dt><dd>Can an AI answer questions about a story without giving away what comes next?</dd></div>
+      <div class="spec-row"><dt>Data</dt><dd>Episode summaries from Wikipedia and TVmaze, under CC BY-SA 4.0</dd></div>
+      <div class="spec-row"><dt>Scale</dt><dd>18 shows and 3 games in the public version, with 1,080 episodes and story sections</dd></div>
+      <div class="spec-row"><dt>AI</dt><dd>Claude Haiku 5.5 for answers, or a local model through Ollama</dd></div>
+      <div class="spec-row"><dt>Evaluation</dt><dd>A leak test at every stopping point, and 133 questions scored on two models</dd></div>
+      <div class="spec-row"><dt>Known limits</dt><dd>Answers can still be wrong. The questions need checking by a person. No player has checked the three games.</dd></div>
+      <div class="spec-row"><dt>Status</dt><dd>Working, and being tried by a few friends. There is no public live site, because the shows&rsquo; posters and photos belong to their owners.</dd></div>
+    </dl>
+    <div class="chips reveal" style="margin-top:44px">
+      <span class="chip">Python</span>
+      <span class="chip">SQLite</span>
+      <span class="chip">Claude API</span>
+      <span class="chip">Structured output</span>
+      <span class="chip">LLM evaluation</span>
+      <span class="chip">Ollama</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">HTML and CSS</span>
+      <span class="chip">pytest</span>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div class="wrap reveal">
+    <h2 class="headline">Run it yourself.</h2>
+    <p class="lede" style="margin-top:14px">The code, the tests and the design notes are on GitHub. Looking up characters is free and needs no account.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:28px">
+      <a class="btn btn-primary" href="https://github.com/naringrekarchinmay/spoiler-safe" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="pager reveal">
+      <a href="cn-braindance.html"><span class="label">&larr; Previous</span><span class="title">CN Braindance</span></a>
+      <a class="next" href="blindspot-ai.html"><span class="label">Next &rarr;</span><span class="title">BlindSpot AI</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>&copy; 2026 Chinmay Naringrekar. Designed and built with plain HTML, CSS &amp; JavaScript on GitHub Pages.</span>
+    <span><a href="mailto:naringrekarchinmay@gmail.com">Email</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/chinmay-naringrekar">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="https://github.com/naringrekarchinmay">GitHub</a></span>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
