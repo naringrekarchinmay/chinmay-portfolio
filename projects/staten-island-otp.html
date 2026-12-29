@@ -78,13 +78,13 @@
       <p class="lede">A six-page Streamlit app covering Home, System Health, OTP Trends, AI Forecast, Scenario Lab, and Research, deployed on Streamlit Community Cloud. The screenshots are from a local run of the current code and data.</p>
     </div>
     <figure class="viz-frame reveal" style="background:transparent">
-      <img src="assets/otp/dashboard_home.png" alt="OTP dashboard home page with cards for average OTP, average delay rate, a 1.51 point rolling-origin MAE, and 80.0% in-sample coverage for the 80% interval." loading="lazy" width="1600" height="1000">
+      <img src="assets/otp/dashboard_home.png" alt="OTP dashboard home page with cards for average OTP, average delay rate, a 1.51 point rolling-origin MAE, and 80.0% in-sample coverage for the 80% interval." loading="lazy" width="1600" height="1000" style="width:100%;height:auto">
     </figure>
     <p class="viz-note reveal">Home: headline figures from 20 years of MTA Open Data. The interval coverage shown here is in-sample.</p>
     <figure class="viz-frame reveal" style="background:transparent; margin-top:32px">
-      <img src="assets/otp/dashboard_forecast.png" alt="AI Forecast page with a six-month OTP forecast from November 2026, a shaded 80% prediction interval, forecast summary figures, and the start of a risk table." loading="lazy" width="1600" height="1000">
+      <img src="assets/otp/dashboard_forecast.png" alt="AI Forecast page with a six-month OTP forecast from November 2026, a shaded 80% prediction interval, forecast summary figures, and the start of a risk table." loading="lazy" width="1600" height="1000" style="width:100%;height:auto">
     </figure>
-    <p class="viz-note reveal">AI Forecast: a recursive multi-month projection with an 80% interval and a risk level per month. It starts at November 2026 because the model's feature table ends in October. The plotted band has not been tested on unseen months.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);">AI Forecast: a recursive multi-month projection with an 80% interval and a risk level per month. It starts at November 2026 because the model's feature table ends in October. The plotted band has not been tested on unseen months.</p>
     <div class="btn-row reveal" style="justify-content:center; margin-top:32px">
       <a class="btn btn-primary" href="https://staten-island-otp-forecasting.streamlit.app" target="_blank" rel="noopener">Open the live dashboard</a>
     </div>
@@ -130,7 +130,7 @@
         </tbody>
       </table>
     </div>
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">Paired tests are Wilcoxon signed-rank tests on errors matched by month. Several sit near the 0.05 line, and none of those near it would survive correction for multiple comparisons, so read the gaps as effect sizes. Cross-validated MAE over five expanding-window folds (2010 to 2026) is 2.08 ± 0.59, higher because the early folds train on little history.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">Paired tests are Wilcoxon signed-rank tests on errors matched by month. Several sit near the 0.05 line, and none of those near it would survive correction for multiple comparisons, so read the gaps as effect sizes. Cross-validated MAE over five expanding-window folds (2010 to 2026) is 2.08 ± 0.59, higher because the early folds train on little history.</p>
     <div class="section-head reveal"><h2 class="headline">Do the intervals hold?</h2><p class="lede">The dashboard's intervals reach 80.0% and 90.0% coverage, but on the same residuals that set their bounds, so that does not show they are calibrated. The out-of-sample check builds each bound from earlier errors only, over 100 months.</p></div>
     <div class="reveal" style="overflow-x:auto">
       <table class="result-table">
@@ -143,9 +143,9 @@
         </tbody>
       </table>
     </div>
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">With 100 months, each figure is uncertain by several points either way. This check used rolling-origin errors, so it does not test the dashboard's own band, which uses cross-validation bounds.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">With 100 months, each figure is uncertain by several points either way. This check used rolling-origin errors, so it does not test the dashboard's own band, which uses cross-validation bounds.</p>
     <div class="section-head reveal"><h2 class="headline">How much does the window matter?</h2><p class="lede">In 119 fixed six-month hold-outs, the winner was not SARIMA, the leader over all 124 one-step forecasts, in 74% of windows. The top three models are nearly tied, so much of that is expected. A simple baseline won 31% of windows.</p></div>
-    <p class="viz-note reveal" style="max-width:720px;margin:0 auto">Weather was also tested and did not help: monthly weather features made the error slightly worse, even when the model was given the target month's actual weather (1.58 against 1.51 MAE). Daily, storm-level weather is untested.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:0 auto">Weather was also tested and did not help: monthly weather features made the error slightly worse, even when the model was given the target month's actual weather (1.58 against 1.51 MAE). Daily, storm-level weather is untested.</p>
   </div>
 </section>
 

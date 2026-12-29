@@ -78,11 +78,11 @@
       <p class="lede">Screenshots from a local build of the site. The live one is invite only.</p>
     </div>
     <figure class="viz-frame reveal" style="background:transparent">
-      <img src="assets/noted/ruling.png" alt="A ruling page for a collision between cars 16 and 30, showing penalty buttons from no further action to disqualification, the fact and infringement, and a track outline. The decision is not shown." loading="lazy" width="1200" height="900">
+      <img src="assets/noted/ruling.png" alt="A ruling page for a collision between cars 16 and 30, showing penalty buttons from no further action to disqualification, the fact and infringement, and a track outline. The decision is not shown." loading="lazy" width="1200" height="900" style="width:100%;height:auto">
     </figure>
     <p class="viz-note reveal">A ruling page before the decision is revealed.</p>
     <figure class="viz-frame reveal" style="background:transparent; margin-top:32px">
-      <img src="assets/noted/ledger.png" alt="The consistency ledger, with rows by season for collisions, pit lane speeding, and qualifying timing rulings: number of rulings, share penalised, usual decision, and how earlier rulings compare." loading="lazy" width="1200" height="900">
+      <img src="assets/noted/ledger.png" alt="The consistency ledger, with rows by season for collisions, pit lane speeding, and qualifying timing rulings: number of rulings, share penalised, usual decision, and how earlier rulings compare." loading="lazy" width="1200" height="900" style="width:100%;height:auto">
     </figure>
     <p class="viz-note reveal">The consistency ledger. Incident types and precedents are matched automatically.</p>
   </div>
@@ -109,10 +109,9 @@
       </table>
     </div>
     <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">Outcomes and penalties come mostly from rules; the model is used for documents with no decision field.</p>
-    <!-- factor-check-result -->
-    <p class="viz-note reveal" style="max-width:720px;margin:0 auto 18px">The open problem is factor precision (0.58): many factors the model reports come with a real quote that does not support the label. A check for this is being measured. The gold labels it is scored against were written by Claude and are not yet human-checked.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:0 auto 18px">Factor precision was the open problem: 0.58, because many factors came with a real quote that did not support the label. A second pass now asks the same local model whether each quote fits. With the target fixed in advance and one run on the gold set, precision rose to 0.84 and recall stayed at 0.66. The set is small, and this check is not yet on the live site.</p>
     
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">Precedent: in a blind check by model judges, 15 of 20 incidents had at least two relevant matches in the top three, one of them clearly comparable. Briefs: a model review of 20 found 13 correct, 6 minor errors, and 1 wrong, with no role swaps. In one full run the lint passed 988 of 1,151 briefs and hid the rest.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">Precedent: in a blind check by model judges, 15 of 20 incidents had at least two relevant matches in the top three, one of them clearly comparable. Briefs: a model review of 20 found 13 correct, 6 minor errors, and 1 wrong, with no role swaps. In one full run the lint passed 988 of 1,151 briefs and hid the rest.</p>
     <div class="section-head reveal"><h2 class="headline">A weekend, replayed.</h2><p class="lede">The 2026 São Paulo weekend's 81 documents were released to the watcher in publication order, on a copy of the database with nothing downloaded, deployed, or sent. It took 8 minutes on an M4 with the model warm, and the rebuilt extractions (on type, outcome, and penalties), precedents, and briefs matched the live pipeline's for all 24, 24, and 16.</p></div>
   </div>
 </section>

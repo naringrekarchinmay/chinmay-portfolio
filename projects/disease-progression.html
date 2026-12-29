@@ -87,7 +87,7 @@
         </tbody>
       </table>
     </div>
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">The last two rows remove ways the generated labs give away the diagnosis. Settings were searched on the first row only and reused for the others. Intervals are at seed 42.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">The last two rows remove ways the generated labs give away the diagnosis. Settings were searched on the first row only and reused for the others. Intervals are at seed 42.</p>
     
   </div>
 </section>
@@ -108,7 +108,7 @@
         </tbody>
       </table>
     </div>
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">The uncertainty rule did slightly better than random visits at some budgets (at one, by 0.0022 AUROC, 95% CI 0.0005 to 0.0039). In the simulator, neither of two uncertainty rules beat the yearly schedule at matched spend once labs carry signal. The simulator runs use default XGBoost settings.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">The uncertainty rule did slightly better than random visits at some budgets (at one, by 0.0022 AUROC, 95% CI 0.0005 to 0.0039). In the simulator, neither of two uncertainty rules beat the yearly schedule at matched spend once labs carry signal. The simulator runs use default XGBoost settings.</p>
     
   </div>
 </section>
@@ -132,11 +132,11 @@
         </tbody>
       </table>
     </div>
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px"><strong>The headline cost was moved from $50 to $200 per month after seeing results</strong>, because at $50 never measuring was the best policy. The pre-registered rule, which also requires a win across the other settings varied, is met when beta is at least 0.5 and the cost at least $200. A stricter interval, added after the run, narrows that to beta at least 1 at $200 or more, or beta 0.5 at $400. At beta 1 and $200 the policy measures less often than a yearly schedule and detects disease somewhat later.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px"><strong>The headline cost was moved from $50 to $200 per month after seeing results</strong>, because at $50 never measuring was the best policy. The pre-registered rule, which also requires a win across the other settings varied, is met when beta is at least 0.5 and the cost at least $200. A stricter interval, added after the run, narrows that to beta at least 1 at $200 or more, or beta 0.5 at $400. At beta 1 and $200 the policy measures less often than a yearly schedule and detects disease somewhat later.</p>
     
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px"><strong>One planned sanity check failed.</strong> The check covered costs up to $200: with uninformative labs the learned policy should not win there. With the delay to clinical diagnosis stretched by half, it won by $139 at $200. Its win at $400 with uninformative labs (+267 in the table) was disclosed before the run.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px"><strong>One planned sanity check failed.</strong> The check covered costs up to $200: with uninformative labs the learned policy should not win there. With the delay to clinical diagnosis stretched by half, it won by $139 at $200. Its win at $400 with uninformative labs (+267 in the table) was disclosed before the run.</p>
     
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">Logged data is not always enough to tell. Importance sampling broke down for the learned policies: at most 27 of 100,000 logged patients matched a policy at every decision, and its median error was 19% (largest 46%). Fitted Q-evaluation had a median error of 3.6% and picked the best policy in all 10 settings, but was off by up to 76% for never measuring, which the logs barely cover. This test used one seed.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">Logged data is not always enough to tell. Importance sampling broke down for the learned policies: at most 27 of 100,000 logged patients matched a policy at every decision, and its median error was 19% (largest 46%). Fitted Q-evaluation had a median error of 3.6% and picked the best policy in all 10 settings, but was off by up to 76% for never measuring, which the logs barely cover. This test used one seed.</p>
     
   </div>
 </section>
@@ -157,7 +157,7 @@
         </tbody>
       </table>
     </div>
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">An earlier GRU-based signal was far more skewed, so the result depends on the model as well as the rule. In a simulator test where Medicaid and uninsured patients had been measured less, the learned policy did not carry the gap forward: it measured them at 0.99 of the rate of others. All of this is synthetic data.</p>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">An earlier GRU-based signal was far more skewed, so the result depends on the model as well as the rule. In a simulator test where Medicaid and uninsured patients had been measured less, the learned policy did not carry the gap forward: it measured them at 0.99 of the rate of others. All of this is synthetic data.</p>
     
   </div>
 </section>
