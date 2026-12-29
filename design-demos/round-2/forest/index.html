@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Forest, Chinmay Naringrekar</title><meta name="robots" content="noindex"><meta name="theme-color" content="#12372a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img,video,canvas{display:block;max-width:100%}img,video{height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:inherit}
+.table{overflow-x:auto}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:99;background:#000;color:#fff;padding:.7rem 1rem}.skip:focus{top:1rem}
+.filter input{width:100%;height:2.75rem;cursor:grab}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style><style>
+:root{--sign:#12372a;--leaf:#f0f7e6;--sun:#ffd257;--moss:#dcebc9;--bark:#4b2f2a;--pink:#f39ab8}
+body{font:500 1.125rem/1.55 "National Park",system-ui,sans-serif;color:var(--sign);background:var(--moss)}
+::selection{background:var(--sun);color:var(--sign)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+html{scrollbar-color:var(--sign) var(--moss)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;gap:2rem;padding:.9rem 1.6rem;background:var(--sign);color:var(--leaf)}
+.top a{text-decoration:none}.top nav{display:flex;gap:1.5rem}.top nav a:hover{color:var(--sun)}.me{font-weight:800}
+.walk #scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:#9fc4e6}
+.clock{position:fixed;right:1.6rem;bottom:1.2rem;z-index:4;font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums;background:var(--sign);color:var(--sun);padding:.35rem .8rem;border-radius:.3rem}
+.stop{min-height:108vh;display:flex;align-items:center;padding:6rem clamp(1.25rem,6vw,7rem)}
+.stop.r{justify-content:flex-end}
+.sign{position:relative;max-width:30rem;background:var(--sign);color:var(--leaf);padding:1.9rem 2rem 1.8rem;border-radius:.5rem;box-shadow:0 18px 34px -14px rgb(6 24 18/.55)}
+.sign::before,.sign::after{content:"";position:absolute;top:100%;width:.8rem;height:5rem;background:var(--bark);z-index:-1}.sign::before{left:2.4rem}.sign::after{right:2.4rem}
+.sign h2,.sign h3{font-size:clamp(2rem,3.4vw,3rem)}
+.sign p{margin-top:.8rem}.kind{color:var(--sun);font-weight:700}.kind em{font-style:normal;color:var(--sign);background:var(--sun);padding:.05rem .5rem;border-radius:.2rem;margin-left:.4rem;font-size:.9em;white-space:nowrap}
+.links,.cta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center}.links a{font-weight:700;color:var(--sun)}.links a:hover,.cta a:not(.btn):hover{text-decoration-thickness:.18em}
+.sign.wide{max-width:46rem}
+.grove{justify-content:center}.grove ul{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 2rem;margin-top:1.4rem}.grove h3{font-size:1.35rem}.grove li p{font-size:1rem;margin-top:.3rem;line-height:1.45}
+.sign dl{margin-top:1rem;display:grid;gap:.9rem}.sign dt{font-weight:800;color:var(--sun);font-size:1.25rem}
+.creds{margin-top:1.1rem;display:grid;gap:.35rem}
+.hero{min-height:112vh;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding-top:max(6.5rem,13vh)}
+.hero h1{font-size:clamp(2.9rem,6.6vw,5.6rem);max-width:13ch}.hero>p{max-width:35rem;margin-top:1.3rem;font-weight:700}
+.btn{background:var(--sign);color:var(--leaf);font-weight:800;text-decoration:none;padding:.8rem 1.4rem;border-radius:.35rem;transition:background .25s,color .25s}.btn:hover{background:var(--sun);color:var(--sign)}
+.cta{font-weight:800}
+.end{flex-direction:column;justify-content:center;text-align:center;color:var(--leaf);min-height:100vh}.end h2{font-size:clamp(3.4rem,10vw,6rem)}.end p{max-width:36rem;margin-top:1.2rem}.end .btn{background:var(--sun);color:var(--sign)}
+.hero>p:not(.cta){background:var(--sign);color:var(--leaf);padding:1.1rem 1.3rem;border-radius:.5rem;font-weight:500}.hero>.cta a:not(.btn){background:var(--moss);padding:.75rem 1rem;border-radius:.35rem}
+/* project page */
+.lead{position:relative;height:100vh;min-height:42rem;display:flex;align-items:center;padding:4rem clamp(1.25rem,6vw,7rem) 0;overflow:hidden}
+.lead canvas{position:absolute;inset:0;width:100%;height:100%;background:#9fc4e6}.lead .sign{z-index:1}.lead h1{font-size:clamp(3rem,6vw,5rem)}
+.col{max-width:42rem;margin:0 auto;padding:7rem 1.25rem}.prose{font-size:1.28rem}.prose p+p{margin-top:1.3rem}
+.wide{max-width:76rem;margin:0 auto;padding:5.5rem 1.5rem}.wide h2,.rings h2,.last h2{font-size:clamp(2.4rem,5vw,4rem);margin-bottom:1.6rem}
+.sub{font-size:1.25rem;max-width:44rem;margin-bottom:2rem}
+.rings{background:var(--pink);color:#3b0f22;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4rem;align-items:center;padding:6rem max(1.5rem,calc(50vw - 38rem))}
+.rings canvas{width:100%;aspect-ratio:1}.filter{margin-top:1.6rem}.filter input{accent-color:#3b0f22}.filter label{font-weight:800}.filter ol{display:grid;gap:.35rem}.filter .later span{background:currentColor;color:transparent;user-select:none;background:#3b0f22;border-radius:.2rem}.note{font-size:.98rem;margin-top:1.2rem;max-width:62rem}
+figcaption{margin-top:.8rem;max-width:44rem}.film video,.shot img{border-radius:.5rem;width:100%}
+.leaves{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 2.6rem}.leaves h3,.stumps h3,.trail h3{font-size:1.5rem;margin-bottom:.5rem}
+.shots{display:grid;gap:4rem;padding:2rem 0}.shot{width:min(76rem,calc(100% - 3rem))}.shot:nth-child(odd){margin-left:auto;padding-right:0;width:min(82rem,94%)}.shot:nth-child(odd) img{border-radius:.5rem 0 0 .5rem}.shot:nth-child(even) img{border-radius:0 .5rem .5rem 0}.shot:nth-child(even) figcaption{padding-left:1.5rem}
+td,th{padding:1rem 1rem 1rem 0;vertical-align:top;border-top:1px solid #12372a55}thead th{font-weight:800;border:0}td:nth-child(2){font-weight:800;font-size:1.35rem;line-height:1.2;min-width:9rem}
+.felled{background:var(--bark);color:#ffe9d6}.stumps{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.trail{position:relative;display:grid;gap:2.4rem;padding-left:3.2rem;max-width:48rem}.trail::before{content:"";position:absolute;left:.75rem;top:.6rem;bottom:.6rem;border-left:.3rem dotted var(--sign)}.trail li{position:relative}.trail li::before{content:"";position:absolute;left:-3.2rem;top:.05rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--sign);border:.4rem solid var(--sun)}
+.spec div{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;padding:.9rem 0;border-top:1px solid #12372a55}.spec dt{font-weight:800}.tools{margin-top:1.4rem}
+.last{background:var(--sign);color:var(--leaf);text-align:center;padding:7rem 1.5rem}.last .cta{justify-content:center;margin-top:1.6rem}.last .btn{background:var(--sun);color:var(--sign)}
+@media(max-width:760px){.top nav{display:none}.stop{align-items:flex-end;padding:55vh 1rem 3rem;min-height:140vh}.stop .sign{max-width:none;width:100%;padding:1.4rem 1.3rem}.sign{font-size:1.04rem}.hero{padding:6rem 1.25rem;min-height:120vh;align-items:flex-start}.hero>p:not(.cta){background:var(--sign);color:var(--leaf);padding:1.1rem 1.2rem;border-radius:.5rem;font-weight:500;margin-top:34vh}.hero>.cta{background:var(--moss);padding:.7rem;border-radius:.5rem;margin-top:.8rem}.end{padding:6rem 1.25rem;align-items:center}.grove ul,.leaves,.stumps,.rings{grid-template-columns:1fr}.clock{bottom:auto;top:.35rem;right:.6rem;font-size:1.05rem}.lead{align-items:flex-end;padding:0 1rem 3rem}.spec div{grid-template-columns:1fr;gap:.2rem}.rings{gap:2rem}}
+.who{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;align-items:end}.portrait{width:100%;border-radius:.35rem}
+@media(max-width:760px){.who{grid-template-columns:6.5rem 1fr;gap:1rem}}
+</style>
+</head>
+<body class="walk">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><a class="me" href="#main">Chinmay Naringrekar</a><nav aria-label="Main"><a href="#apps">Apps</a><a href="#ml">Machine learning</a><a href="#dash">Dashboards</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<canvas id="scene" aria-hidden="true"></canvas>
+<p class="clock" aria-hidden="true">6:00 am</p>
+<main id="main">
+<section class="stop hero" data-stop><h1>Turning operational data into reliable decisions.</h1><p>I'm Chinmay Naringrekar, a PhD student in Information Systems Engineering Management and a transit analytics professional at the MTA. I build forecasting models, explainable AI, and dashboards that connect data science with real-world operations.</p><p class="cta"><a class="btn" href="#apps">Walk the forest</a><a href="https://github.com/naringrekarchinmay">GitHub</a><a href="https://www.linkedin.com/in/chinmay-naringrekar">LinkedIn</a></p></section>
+<div id="apps"><h2 class="vh">Apps and tools</h2><section class="stop l" data-stop><article class="sign"><h3>Spoiler Safe</h3><p class="kind">AI Engineering · Evaluation</p><p>Look up a character or ask about a show, and get answers only from the episodes you have finished. Later episodes are filtered out in the database before Claude sees anything, and code checks a quote behind every sentence. A leak test compares 1,101 stopping points against copies with the later episodes deleted, and found no differences.</p><p class="links"><a href="spoiler-safe.html">Read about Spoiler Safe</a><a href="https://github.com/naringrekarchinmay/spoiler-safe" target="_blank" rel="noopener">View on GitHub</a></p></article></section><section class="stop r" data-stop><article class="sign"><h3>BlindSpot AI</h3><p class="kind">AI Agents · Decision Research</p><p>An AI decision-research agent that recognizes what it does not know. It names the one unknown a decision hinges on, researches it with a Flashpoint synthetic panel, and reports honestly whether the answer changes anything. Built with Claude and schema-checked structured output for the Hack the Unreachable hackathon.</p><p class="links"><a href="../../../projects/blindspot-ai.html">Read about BlindSpot AI</a><a href="https://github.com/naringrekarchinmay/blindspot-ai" target="_blank" rel="noopener">View on GitHub</a></p></article></section><section class="stop l" data-stop><article class="sign"><h3>Noted</h3><p class="kind">Local AI · F1 Stewarding <em>Work in progress</em></p><p>F1 stewarding, explained. Noted reads every FIA document from a race weekend and answers why a penalty was given and whether it was consistent with precedent, using rule-based parsing, a local model through Ollama with quote checks, and a static notice-board site.</p><p class="links"><a href="../../../projects/noted-f1-stewarding.html">Read about Noted</a><a href="https://github.com/naringrekarchinmay/noted-F1-stewarding" target="_blank" rel="noopener">View on GitHub</a></p></article></section><section class="stop r" data-stop><article class="sign"><h3>Keylume</h3><p class="kind">macOS · Reverse Engineering</p><p>A native macOS app and CLI for configuring Royal Kludge RK84 keyboards: lighting, per-key RGB, and remapping. The vendor ships only a Windows app, so the protocol was recovered by reverse engineering and rebuilt as byte-exact HID reports, verified on hardware.</p><p class="links"><a href="../../../projects/keylume.html">Read about Keylume</a><a href="https://github.com/naringrekarchinmay/keylume" target="_blank" rel="noopener">View on GitHub</a></p></article></section><section class="stop l" data-stop><article class="sign"><h3>CN Braindance</h3><p class="kind">Local AI · Self-Hosted Automation</p><p>A morning-briefing machine running 24/7 on a 2017 ThinkPad with no GPU. It reads AI news, picks research papers that fit my GitHub projects, reviews those projects, and syncs coursework, then delivers it at 5 AM as a phone app, push alerts, and a Discord bot. Small local models handle the bulk work, a cheap cloud model handles the rest for about $0.30 to $0.50 a month, and coursework never reaches any model.</p><p class="links"><a href="../../../projects/cn-braindance.html">Read about CN Braindance</a><a href="https://github.com/naringrekarchinmay/cn-braindance" target="_blank" rel="noopener">View on GitHub</a></p></article></section></div>
+<div id="ml"><h2 class="vh">Machine learning projects</h2><section class="stop r" data-stop><article class="sign"><h3>Ripple</h3><p class="kind">Transit Analytics · AI</p><p>What every NYC subway disruption costs riders. Ripple reads 124,177 service alerts with Claude and a classifier trained on its labels, routes riders through the network, and prices each disruption in rider-hours instead of counting incidents. Signal failures turn out to be 13% of disruptions but 32% of the time riders lose. A live dashboard sizes a new disruption from its first alert and checks itself against the MTA's own journey-time metrics.</p><p class="links"><a href="../../../projects/ripple.html">Read about Ripple</a><a href="https://naringrekarchinmay.github.io/ripple/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/naringrekarchinmay/ripple" target="_blank" rel="noopener">View on GitHub</a></p></article></section><section class="stop l" data-stop><article class="sign"><h3>OTP Forecasting</h3><p class="kind">Transit Analytics <em>Work in progress</em></p><p>Forecasting Staten Island Railway on-time performance from 20 years of MTA Open Data, with a rolling-origin evaluation that puts XGBoost, SARIMA, and Prophet in a statistical tie, calibrated prediction intervals, SHAP, and a live six-page Streamlit dashboard.</p><p class="links"><a href="../../../projects/staten-island-otp.html">Read about OTP Forecasting</a><a href="https://github.com/naringrekarchinmay/staten-island-otp-forecasting" target="_blank" rel="noopener">View on GitHub</a></p></article></section><section class="stop r" data-stop><article class="sign"><h3>Slow EMS Response Risk</h3><p class="kind">EMS · Public-Safety Analytics</p><p>A leakage-controlled, time-ordered study on 10.1 million NYC EMS dispatch records: can call-intake information alone predict an unusually slow response, and do ensembles beat single models? A seven-model ladder, a frozen 2025 test year, and an honest account of what did and didn't hold up.</p><p class="links"><a href="../../../projects/nyc-ems-slow-response.html">Read about Slow EMS Response Risk</a></p></article></section><section class="stop l" data-stop><article class="sign"><h3>Disease Progression &amp; Multimorbidity</h3><p class="kind">Healthcare · Decision Research <em>Work in progress</em></p><p>A PhD research project that starts as leakage-aware progression prediction on synthetic EHR data, catches the dataset generator leaking future diagnoses, and reframes monitoring as a cost-aware decision: when is it actually worth ordering the labs, evaluated on a validated simulator with a pre-registered design.</p><p class="links"><a href="../../../projects/disease-progression.html">Read about Disease Progression &amp; Multimorbidity</a><a href="https://github.com/naringrekarchinmay/Disease-Progression-and-Multi-morbidity-Prediction/tree/isem735-research" target="_blank" rel="noopener">View on GitHub</a></p></article></section><section class="stop r" data-stop><article class="sign"><h3>F1 Strategy ML</h3><p class="kind">Race Analytics <em>Work in progress</em></p><p>A FastF1 pit-strategy pipeline covering the full 2025 F1 season: 24 races, leakage-safe features, race-aware validation, and a pit-prediction model behind a 5-page Streamlit dashboard.</p><p class="links"><a href="../../../projects/f1-pit-strategy.html">Read about F1 Strategy ML</a><a href="https://github.com/naringrekarchinmay/f1-pit-strategy-ml" target="_blank" rel="noopener">View on GitHub</a></p></article></section><section class="stop l" data-stop><article class="sign"><h3>PDF QA Chatbot</h3><p class="kind">Retrieval-Augmented Generation</p><p>A complete Retrieval-Augmented Generation pipeline: PDF ingestion, chunking with overlap, embeddings, FAISS vector search, and context-injected LLM answers grounded in the document.</p><p class="links"><a href="../../../projects/pdf-qa-chatbot.html">Read about PDF QA Chatbot</a><a href="https://github.com/naringrekarchinmay/pdf-qa-chatbot-genai" target="_blank" rel="noopener">View on GitHub</a></p></article></section><section class="stop r" data-stop><article class="sign"><h3>K-Drama Recommender</h3><p class="kind">Recommendation Systems</p><p>Personal recommendation engine and analytics app built from drama metadata and personal ratings, taste profiling, NLP-based similarity, and a multi-page Streamlit experience.</p><p class="links"><a href="../../../projects/kdrama-recommender.html">Read about K-Drama Recommender</a><a href="https://github.com/naringrekarchinmay/kdrama-analytics-recommendation-system" target="_blank" rel="noopener">View on GitHub</a></p></article></section><section class="stop l" data-stop><article class="sign"><h3>Decision Tree</h3><p class="kind">Classification</p><p>Decision-tree classification of tumors from cell-nuclei measurements, with a complete train/test/evaluate workflow: confusion matrix, performance metrics, and full tree visualization.</p><p class="links"><a href="../../../projects/breast-cancer-decision-tree.html">Read about Decision Tree</a><a href="https://github.com/naringrekarchinmay/breast-cancer-decision-tree-classification" target="_blank" rel="noopener">View on GitHub</a></p></article></section></div>
+<section class="stop grove" id="dash" data-stop><div class="sign wide"><h2>Dashboards built to be used.</h2><ul><li><h3><a href="../../../projects/covid-dashboard.html">COVID-19 Dashboard</a></h3><p>Tableau dashboard built on SQL-explored global COVID-19 data: death percentage, infection rates, continent-level death counts, and projected trends.</p></li><li><h3><a href="../../../projects/seattle-airbnb.html">Seattle Airbnb</a></h3><p>Tableau analysis of Seattle Airbnb listings: rental patterns, pricing factors, and data-driven strategy for short-term rental decisions.</p></li><li><h3><a href="../../../projects/netflix.html">Netflix</a></h3><p>Interactive Tableau dashboard exploring Netflix titles by type, country, rating, genre, and release year, with drill-down to individual title details.</p></li><li><h3><a href="../../../projects/spotify.html">Spotify</a></h3><p>Dashboard analyzing Spotify top tracks through audio attributes like key, acousticness, instrumentalness, danceability, valence, energy against streaming numbers.</p></li><li><h3><a href="../../../projects/covid-sql-eda.html">COVID-19 SQL EDA</a></h3><p>SQL Server exploration of global COVID-19 data such as death percentage, infection rates, continent rollups, and vaccination analysis feeding the Tableau dashboard.</p></li><li><h3><a href="../../../projects/bike-buyers.html">Bike Buyers</a></h3><p>Excel dashboard built from cleaned customer data, identifying the factors that influence bike purchases with pivot-driven visuals and interactive slicers.</p></li></ul></div></section>
+<section class="stop r" data-stop><div class="sign"><h2>The toolkit</h2><dl><div><dt>Data Analysis</dt><dd>Excel, SQL, Python, pandas, exploratory analysis, KPI tracking, and operational reporting.</dd></div><div><dt>Machine Learning</dt><dd>Regression, classification, forecasting, model evaluation, XGBoost, scikit-learn, and SHAP explainability.</dd></div><div><dt>Dashboards</dt><dd>Power BI, Tableau, Streamlit, executive dashboards, monthly reports, and performance visuals.</dd></div><div><dt>Data Systems</dt><dd>SQL Server, Oracle, Trino, AWS S3, Redshift, Athena, and data pipeline organization.</dd></div></dl></div></section>
+<section class="stop l" id="about" data-stop><div class="sign wide"><div class="who"><img class="portrait" src="../shared/portrait.jpg" alt="Portrait of Chinmay Naringrekar" width="886" height="886" loading="lazy" decoding="async"><h2>Research mindset. Operational instincts.</h2></div><p>I work where analytics meets real operations. As an Assistant Transit Management Analyst II at the MTA, I've spent nearly five years turning messy operational data into forecasts, dashboards, and decision-support tools that leadership actually uses.</p><p>Now, as a PhD student in Information Systems Engineering Management, I'm pushing the same questions further: how should organizations design information systems and analytics so the right decision is the easy one? My research interests center on reliability analytics, predictive maintenance, explainable machine learning, and decision-support systems.</p><ul class="creds"><li><b>PhD Information Systems Engineering Management</b> In progress</li><li><b>M.S. Information Systems</b> Graduate degree</li><li><b>M.S. Information Technology</b> Graduate degree</li><li><b>Assistant Transit Management Analyst II MTA</b> 5 years in analytics · New York</li></ul></div></section>
+<section class="stop end" id="contact" data-stop><h2>Let's connect.</h2><p>I'm interested in analytics, machine learning, research collaboration, and decision-support projects, especially where data can improve operational performance and reliability.</p><p class="cta"><a class="btn" href="mailto:naringrekarchinmay@gmail.com">Email me</a><a href="https://www.linkedin.com/in/chinmay-naringrekar">LinkedIn</a><a href="https://github.com/naringrekarchinmay">GitHub</a></p></section>
+</main>
+<script>
+// Shared helpers: motion preference, one scroll loop, in-view classes, the episode filter.
+window.D = (function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  document.querySelectorAll('[data-filter]').forEach(function (f) {
+    var r = f.querySelector('input'), o = f.querySelector('output'), li = f.querySelectorAll('li');
+    r.addEventListener('input', function () {
+      o.textContent = r.value;
+      li.forEach(function (l, i) {
+        var later = i >= +r.value; l.classList.toggle('later', later);
+        var s = l.querySelector('span'); later ? s.setAttribute('aria-hidden', 'true') : s.removeAttribute('aria-hidden');
+      });
+      f.dispatchEvent(new CustomEvent('episode', { detail: +r.value, bubbles: true }));
+    });
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-see]').forEach(function (e) { io.observe(e); });
+  // Runs fn every frame only while el is on screen and the tab is visible.
+  function loop(el, fn) {
+    var on = false, id = 0, last = 0;
+    function tick(t) { id = 0; var dt = Math.min(50, t - last || 16); last = t; if (fn(t, dt) !== false && on && !document.hidden) id = requestAnimationFrame(tick); }
+    function wake() { if (on && !id && !document.hidden) { last = performance.now(); id = requestAnimationFrame(tick); } }
+    new IntersectionObserver(function (e) { on = e[e.length - 1].isIntersecting; wake(); }).observe(el);
+    document.addEventListener('visibilitychange', wake);
+    return wake;
+  }
+  // 0 to 1 progress of an element taller than the screen.
+  function progress(el) { var r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); }
+  function rng(seed) { return function () { seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  return { still: still, clamp: clamp, loop: loop, progress: progress, rng: rng };
+})();
+</script>
+<script>
+// Tiny WebGL2 layer: matrices, programs, instanced meshes. No library needed.
+window.G = (function () {
+  var m = {
+    persp: function (f, a, n, r) { var t = 1 / Math.tan(f / 2); return [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]; },
+    mul: function (a, b) { var o = []; for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; },
+    look: function (e, t, u) {
+      var z = norm(sub(e, t)), x = norm(cross(u || [0, 1, 0], z)), y = cross(z, x);
+      return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1];
+    }
+  };
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function add(a, b, s) { s = s === undefined ? 1 : s; return [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  function hex(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
+  function init(canvas) { return canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }); }
+  function prog(gl, vs, fs) {
+    var p = gl.createProgram();
+    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (x) {
+      var s = gl.createShader(x[0]); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + x[1]); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(p, s);
+    });
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p));
+    var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (var i = 0; i < n; i++) { var a = gl.getActiveUniform(p, i); u[a.name.replace('[0]', '')] = gl.getUniformLocation(p, a.name); }
+    return { p: p, u: u };
+  }
+  // attrs: [[location, size, data, divisor]]
+  function mesh(gl, attrs, count, inst) {
+    var vao = gl.createVertexArray(), bufs = {}; gl.bindVertexArray(vao);
+    attrs.forEach(function (a) {
+      var b = gl.createBuffer(); bufs[a[0]] = b; gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a[2]), a[4] ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(a[0]); gl.vertexAttribPointer(a[0], a[1], gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(a[0], a[3] || 0);
+    });
+    gl.bindVertexArray(null);
+    return { bufs: bufs, set: function (loc, d) { gl.bindBuffer(gl.ARRAY_BUFFER, bufs[loc]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d); },
+      draw: function (n) { gl.bindVertexArray(vao); inst === undefined ? gl.drawArrays(gl.TRIANGLES, 0, count) : gl.drawArraysInstanced(gl.TRIANGLES, 0, count, n === undefined ? inst : n); } };
+  }
+  function fit(gl, c, cap) {
+    var d = Math.min(devicePixelRatio || 1, cap || 1.5), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } gl.viewport(0, 0, w, h); return w / Math.max(1, h);
+  }
+  return { m: m, sub: sub, add: add, dot: dot, cross: cross, norm: norm, hex: hex, init: init, prog: prog, mesh: mesh, fit: fit };
+})();
+</script>
+<script>
+(function () {
+  var canvas = document.getElementById('scene'), one = document.body.classList.contains('one');
+  var gl = G.init(canvas), R = D.rng(11), GAP = 17;
+  if (gl) scene();
+  rings();
+
+  function scene() {
+    var hx = G.hex, stops = [].slice.call(document.querySelectorAll('[data-stop]')), N = one ? 2 : stops.length;
+    var LEN = N * GAP + 70;
+    function pathX(z) { return Math.sin(z * .045) * 3.2; }
+    function height(x, z) {
+      var d = Math.abs(x - pathX(z)), e = D.clamp((d - 3) / 16, 0, 1);
+      return e * e * 5.5 * (.6 + .4 * Math.sin(x * .11 + z * .05)) + Math.sin(x * .31) * Math.cos(z * .27) * .22 * e;
+    }
+    // Lists of instances. Branch: from, to, r0, r1, colour. Leaf: pos, size, colour, phase.
+    var br = { a: [], b: [], r: [], c: [] }, lf = { p: [], c: [] }, sh = [];
+    function branch(a, b, r0, r1, c) { br.a.push(a[0], a[1], a[2]); br.b.push(b[0], b[1], b[2]); br.r.push(r0, r1); br.c.push(c[0], c[1], c[2]); }
+    function leaf(p, s, c) { var k = .9 + R() * .2; lf.p.push(p[0], p[1], p[2], s); lf.c.push(c[0] * k, c[1] * k, c[2] * k, R() * 6.28); }
+    var bark = hx('#5b3a34'), bark2 = hx('#7a5548'), birch = hx('#e9e2da');
+    var pinks = ['#f7a1c0', '#ee6f9f', '#ffd0df'].map(hx), golds = ['#ff8a2a', '#ffb52e', '#e8502b'].map(hx), greens = ['#1f7a5c', '#2f9a6a', '#176353'].map(hx), far = ['#3f8f5b', '#6cae54', '#2d7a59', '#9cc25b'].map(hx);
+    function pick(a) { return a[R() * a.length | 0]; }
+    function grow(p, dir, len, r, depth, max, spread, leaves, wood, plane) {
+      var q = G.add(p, dir, len); branch(p, q, r, r * .72, wood);
+      if (depth === max) { leaf(q, .55 + R() * .5, pick(leaves)); return; }
+      if (depth > max - 2) leaf(G.add(q, [R() - .5, R() * .4, R() - .5], .9), .5 + R() * .45, pick(leaves));
+      // Two children at every split: a decision tree, drawn literally.
+      for (var i = 0; i < 2; i++) {
+        var ang = plane + depth * 1.35 + R() * .5, s = i ? 1 : -1, w = spread * (.8 + R() * .5);
+        grow(q, G.norm([dir[0] + Math.cos(ang) * s * w, dir[1] + .28, dir[2] + Math.sin(ang) * s * w]), len * (.74 + R() * .12), r * .68, depth + 1, max, spread, leaves, wood, plane);
+      }
+    }
+    function conifer(x, z, h, cols) {
+      var y = height(x, z); branch([x, y, z], [x, y + h * .3, z], h * .035, h * .03, bark);
+      for (var i = 0; i < 5; i++) { var k = i / 5; branch([x, y + h * (.18 + k * .62), z], [x, y + h * (.5 + k * .55), z], h * (.27 - k * .2), 0, cols[i % cols.length]); }
+      sh.push(x, y + .06, z, h * .34);
+    }
+    function hero(x, z, kind) {
+      var y = height(x, z);
+      if (kind === 0) grow([x, y - .2, z], [0, 1, 0], 1.75, .3, 0, 6, .62, pinks, bark, R() * 6);
+      else grow([x, y - .2, z], [0, 1, 0], 1.95, .27, 0, 6, .52, golds, birch, R() * 6);
+      sh.push(x, y + .06, z, 4.2);
+    }
+    function treeX(i) { return (i % 2 ? -1 : 1) * 4.6; }
+    if (one) hero(3.4, -GAP, 0);
+    else for (var i = 1; i < N - 1; i++) {
+      var z = -i * GAP, side = stops[i].classList.contains('r') ? -1 : 1;
+      if (stops[i].id === 'dash') for (var k = 0; k < 6; k++) conifer(pathX(z) + (k < 3 ? -1 : 1) * (6.5 + k % 3 * 2.7), z - k % 3 * 2.5, 7 + R() * 3, greens);
+      else hero(pathX(z) + side * 4.6, z, i <= 5 ? 0 : 1);
+    }
+    for (i = 0; i < (one ? 170 : 620); i++) {
+      z = 14 - R() * (LEN + 20); var off = 11 + R() * R() * 60, x = pathX(z) + (R() < .5 ? -off : off);
+      if (!one && x < 2 && z > -46) continue; // keep the sky behind the headline clear
+      if (R() < .45) conifer(x, z, 5 + R() * 7, [pick(greens), pick(far)]);
+      else { var y = height(x, z), h = 2 + R() * 3, col = pick(far); branch([x, y - .2, z], [x + R() - .5, y + h, z], .2, .12, bark2); for (k = 0; k < 4; k++) leaf([x + (R() - .5) * 2.6, y + h + R() * 1.8, z + (R() - .5) * 2.6], 1.1 + R() * 1.1, col); sh.push(x, y + .06, z, 2.6); }
+    }
+    // Meshes
+    var cyl = [], S = 7; for (i = 0; i < S; i++) { var a0 = i / S * 6.2832, a1 = (i + 1) / S * 6.2832; [[a0, 0], [a1, 0], [a1, 1], [a0, 0], [a1, 1], [a0, 1]].forEach(function (v) { cyl.push(Math.cos(v[0]), v[1], Math.sin(v[0])); }); }
+    var ico = (function () {
+      var t = 1.618, v = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(G.norm);
+      var f = [0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8, 3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1], p = [], n = [];
+      function tri(a, b, c) { var m = G.norm(G.add(G.add(a, b), c)); [a, b, c].forEach(function (q) { p.push(q[0], q[1], q[2]); n.push(m[0], m[1], m[2]); }); }
+      for (var i = 0; i < 60; i += 3) { var a = v[f[i]], b = v[f[i + 1]], c = v[f[i + 2]], ab = G.norm(G.add(a, b)), bc = G.norm(G.add(b, c)), ca = G.norm(G.add(c, a)); tri(a, ab, ca); tri(ab, b, bc); tri(ca, bc, c); tri(ab, bc, ca); }
+      return { p: p, n: n };
+    })();
+    var gp = [], W = 74, nz = Math.ceil((LEN + 60) / 2.4), nx = 46;
+    function gv(i, j) { var u = i / nx * 2 - 1, x = Math.sign(u) * u * u * W, z = 30 - j * 2.4; x += pathX(z); return [x, height(x, z), z]; }
+    for (var j = 0; j < nz; j++) for (i = 0; i < nx; i++) { var A = gv(i, j), B = gv(i + 1, j), C = gv(i + 1, j + 1), E = gv(i, j + 1); [A, C, B, A, E, C].forEach(function (q) { gp.push(q[0], q[1], q[2]); }); }
+    var gr = [], grc = []; for (i = 0; i < (one ? 3500 : 12000); i++) { z = 12 - R() * LEN; off = 2 + R() * R() * 17; x = pathX(z) + (R() < .5 ? -off : off); gr.push(x, height(x, z), z, .25 + R() * .5); var fl = R(), gc = fl < .06 ? hx('#fff4c7') : fl < .1 ? hx('#ff8fb3') : fl < .55 ? hx('#5fa34f') : hx('#86bd55'); grc.push(gc[0], gc[1], gc[2], R() * 6.28); }
+
+    var light = 'uniform vec3 uSun,uSunC,uAmb,uFog,uTop,uEye;uniform float uNight;' +
+      'vec3 lit(vec3 c,vec3 n,vec3 p){float d=max(0.,dot(n,uSun))*.85+.15*max(0.,dot(n,vec3(-uSun.x,.3,-uSun.z)));vec3 l=uAmb*(.86+.3*n.y)+uSunC*d*1.12;return c*l;}' +
+      'vec3 fog(vec3 c,vec3 p){float d=length(p-uEye);float f=1.-exp(-pow(max(0.,d-9.)/52.,1.35));vec3 v=normalize(p-uEye);float s=pow(max(0.,dot(v,uSun)),6.);return mix(c,uFog+uSunC*s*.18,f);}';
+    var out = 'out vec4 o;';
+    var pB = G.prog(gl, 'layout(location=0)in vec3 v;layout(location=1)in vec3 a;layout(location=2)in vec3 b;layout(location=3)in vec2 r;layout(location=4)in vec3 c;uniform mat4 uVP;uniform float uT;out vec3 P,N,C;void main(){vec3 d=b-a;vec3 y=normalize(d);vec3 x=normalize(abs(y.y)>.99?vec3(1,0,0):cross(y,vec3(0,1,0)));vec3 z=cross(x,y);vec3 n=x*v.x+z*v.z;P=mix(a,b,v.y)+n*mix(r.x,r.y,v.y);float h=max(0.,P.y);P.x+=sin(uT*.9+P.z*.25)*h*h*.0022;N=normalize(n+y*(r.x-r.y)/max(.2,length(d)));C=c;gl_Position=uVP*vec4(P,1);}',
+      'in vec3 P,N,C;' + out + light + 'void main(){o=vec4(fog(lit(C,normalize(N),P),P),1);}');
+    var pL = G.prog(gl, 'layout(location=0)in vec3 v;layout(location=1)in vec3 n;layout(location=2)in vec4 p;layout(location=3)in vec4 c;uniform mat4 uVP;uniform float uT;out vec3 P,N,C;void main(){P=p.xyz+v*p.w*vec3(1.,.86,1.);float h=max(0.,P.y);P.x+=sin(uT*.9+P.z*.25)*h*h*.0022+sin(uT*2.1+c.w)*.035;P.y+=sin(uT*1.7+c.w)*.025;N=n;C=c.rgb;gl_Position=uVP*vec4(P,1);}',
+      'in vec3 P,N,C;' + out + light + 'void main(){vec3 n=normalize(N);float t=pow(max(0.,dot(normalize(P-uEye),uSun)),3.)*.35;o=vec4(fog(lit(C,n,P)+C*uSunC*t,P),1);}');
+    var pG = G.prog(gl, 'layout(location=0)in vec3 v;uniform mat4 uVP;out vec3 P;void main(){P=v;gl_Position=uVP*vec4(v,1);}',
+      'in vec3 P;' + out + light + 'void main(){vec3 n=normalize(cross(dFdx(P),dFdy(P)));if(n.y<0.)n=-n;float d=abs(P.x-sin(P.z*.045)*3.2+sin(P.z*.6)*.1);vec3 g=mix(vec3(.44,.66,.33),vec3(.30,.55,.30),smoothstep(3.,18.,d));vec3 c=mix(vec3(.90,.76,.58),g,smoothstep(1.1,1.35,d));o=vec4(fog(lit(c,n,P),P),1);}');
+    var pW = G.prog(gl, 'layout(location=0)in vec3 v;layout(location=1)in vec4 p;layout(location=2)in vec4 c;uniform mat4 uVP;uniform float uT;out vec3 P,C;out float H;void main(){float s=sin(c.w),k=cos(c.w);vec3 q=vec3(v.x*k,v.y,v.x*s)*p.w;q.x+=v.y*v.y*(sin(uT*1.6+p.x*.4+p.z*.3)*.16+.08);P=p.xyz+q;C=c.rgb;H=v.y;gl_Position=uVP*vec4(P,1);}',
+      'in vec3 P,C;in float H;' + out + light + 'void main(){o=vec4(fog(lit(C*(.62+.45*H),vec3(0,1,0),P),P),1);}');
+    var pS = G.prog(gl, 'layout(location=0)in vec2 v;layout(location=1)in vec4 p;uniform mat4 uVP;out vec2 U;out vec3 P;void main(){U=v;P=p.xyz+vec3(v.x*p.w,0.,v.y*p.w*.8);gl_Position=uVP*vec4(P,1);gl_Position.z-=.004*gl_Position.w;}',
+      'in vec2 U;in vec3 P;' + out + light + 'void main(){float a=smoothstep(1.,.1,length(U))*.42*exp(-length(P-uEye)/40.);o=vec4(vec3(.04,.12,.14),a);}');
+    var pK = G.prog(gl, 'out vec2 U;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);U=p*2.-1.;gl_Position=vec4(U,.9999,1);}',
+      'in vec2 U;' + out + light + 'uniform vec3 uX,uY,uZ;uniform vec2 uF;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}void main(){vec3 d=normalize(uZ+uX*U.x*uF.x+uY*U.y*uF.y);vec3 c=mix(uFog,uTop,pow(clamp(d.y*1.7,0.,1.),.62));float s=dot(d,uSun);c+=uSunC*(smoothstep(.9989,.9992,s)*.8+pow(max(0.,s),24.)*.22);vec2 g=vec2(atan(d.x,-d.z),d.y)*90.;vec2 i=floor(g);float r=h(i);c+=step(.985,r)*smoothstep(.35,.0,length(fract(g)-.5))*uNight*smoothstep(.02,.2,d.y);o=vec4(c,1);}');
+    var pF = G.prog(gl, 'layout(location=0)in vec4 p;uniform mat4 uVP;uniform float uT,uPx;out float A;void main(){vec3 q=p.xyz+vec3(sin(uT*.5+p.w),sin(uT*.7+p.w*2.)*.5,cos(uT*.4+p.w*1.7))*.9;gl_Position=uVP*vec4(q,1);A=pow(max(0.,sin(uT*1.1+p.w*5.)),2.);gl_PointSize=uPx/gl_Position.w;}',
+      'in float A;' + out + 'uniform float uNight;void main(){float d=length(gl_PointCoord-.5);o=vec4(1.,.88,.45,smoothstep(.5,.0,d)*A*uNight);}');
+
+    var mB = G.mesh(gl, [[0, 3, cyl], [1, 3, br.a, 1], [2, 3, br.b, 1], [3, 2, br.r, 1], [4, 3, br.c, 1]], cyl.length / 3, br.r.length / 2);
+    var mL = G.mesh(gl, [[0, 3, ico.p], [1, 3, ico.n], [2, 4, lf.p, 1], [3, 4, lf.c, 1]], ico.p.length / 3, lf.p.length / 4);
+    var mG = G.mesh(gl, [[0, 3, gp]], gp.length / 3);
+    var mW = G.mesh(gl, [[0, 3, [-.13, 0, 0, .13, 0, 0, .02, 1, 0, .02, 0, 0, .22, 0, 0, .28, .72, 0, -.24, 0, 0, -.06, 0, 0, -.27, .6, 0]], [1, 4, gr, 1], [2, 4, grc, 1]], 9, gr.length / 4);
+    var mS = G.mesh(gl, [[0, 2, [-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]], [1, 4, sh, 1]], 6, sh.length / 4);
+    var ff = []; for (i = 0; i < 260; i++) { z = -(N - 6 + R() * 6.4) * GAP; ff.push(pathX(z) + (R() - .5) * 22, .6 + R() * 4, z, R() * 6.28); }
+    var mF = G.mesh(gl, [[0, 4, ff]], ff.length / 4), vaoless = gl.createVertexArray();
+
+    // Time of day: position, sky top, horizon, sunlight, ambient, sun height
+    var K = [[0, '#6fa3e0', '#ffc9b4', '#ffb48a', '#8f93b8', .22], [.28, '#2f8fe6', '#cdeef5', '#fff2cf', '#8fa6b8', .85], [.6, '#5a8be0', '#ffd08a', '#ffbf69', '#9a8fa3', .42], [.8, '#3a2a78', '#f4776f', '#ff7a5c', '#6d5c90', .1], [1, '#070d2b', '#22386b', '#5a7bd0', '#36467c', .5]].map(function (k) { return [k[0], hx(k[1]), hx(k[2]), hx(k[3]), hx(k[4]), k[5]]; });
+    function sky(t) { var i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; var a = K[i], b = K[i + 1], f = D.clamp((t - a[0]) / (b[0] - a[0]), 0, 1), r = []; for (var j = 1; j < 5; j++) r.push(a[j].map(function (v, n) { return v + (b[j][n] - v) * f; })); r.push(a[5] + (b[5] - a[5]) * f); return r; }
+    var pos = 0, first = true, clock = document.querySelector('.clock'), px = 0, py = 0, mx = 0, my = 0, centres = [];
+    function measure() { centres = stops.map(function (s) { var r = s.getBoundingClientRect(); return r.top + scrollY + r.height / 2; }); }
+    if (!one) { measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure); }
+    addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+    function target() { var y = scrollY + innerHeight / 2; if (y <= centres[0]) return 0; for (var i = 0; i < N - 1; i++) if (y < centres[i + 1]) return i + (y - centres[i]) / (centres[i + 1] - centres[i]); return N - 1; }
+    gl.enable(gl.DEPTH_TEST);
+    function use(p, V) { gl.useProgram(p.p); var u = p.u; for (var k in V) if (u[k]) { var v = V[k]; typeof v === 'number' ? gl.uniform1f(u[k], v) : v.length === 16 ? gl.uniformMatrix4fv(u[k], false, v) : v.length === 3 ? gl.uniform3fv(u[k], v) : gl.uniform2fv(u[k], v); } }
+    var wake = D.loop(canvas, function (t, dt) {
+      var to = one ? 1 : target(); pos = first || D.still ? to : pos + (to - pos) * (1 - Math.exp(-dt / 190)); first = false;
+      px += (mx - px) * .05; py += (my - py) * .05;
+      var asp = G.fit(gl, canvas, 1.25), tall = asp < .8, T = one ? .1 + .03 : pos / (N - 1), s = sky(T), z = -pos * GAP + (tall ? 15 : 12.5), x = pathX(z) + px * 1.1;
+      var tt = D.still ? 0 : t / 1000, bob = D.still ? 0 : Math.sin(pos * 9) * .05;
+      var side = 0; if (!one && !tall) { var n = Math.round(pos), st = stops[n]; }
+      var eye = [x, 2.1 + bob - py * .5, z], tgt = [pathX(z - 14) + px * 2.2, tall ? 2.2 : 3.5 - py * 1.2, z - 14];
+      var az = -.55 + T * 1.1, up = s[4], sun = G.norm([Math.sin(az), up, -Math.cos(az)]);
+      var fov = tall ? 1.15 : .92, P = G.m.persp(fov, asp, .2, 170), V = G.m.look(eye, tgt), VP = G.m.mul(P, V), f = Math.tan(fov / 2), night = D.clamp((T - .84) / .12, 0, 1);
+      var U = { uVP: VP, uT: tt, uSun: sun, uSunC: s[2], uAmb: s[3], uFog: s[1], uTop: s[0], uEye: eye, uNight: night, uX: [V[0], V[4], V[8]], uY: [V[1], V[5], V[9]], uZ: [-V[2], -V[6], -V[10]], uF: [f * asp, f], uPx: canvas.height * .16 };
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      use(pG, U); mG.draw(); use(pB, U); mB.draw(); use(pL, U); mL.draw(); use(pW, U); mW.draw();
+      gl.bindVertexArray(vaoless); use(pK, U); gl.depthFunc(gl.LEQUAL); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); use(pS, U); mS.draw();
+      if (night > 0 && !one) { use(pF, U); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); mF.draw(); gl.bindVertexArray(null); }
+      gl.depthMask(true); gl.disable(gl.BLEND);
+      if (clock) { var mn = 360 + T * 930, h = Math.floor(mn / 60), m = Math.floor(mn % 60 / 5) * 5; clock.textContent = ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' am' : ' pm'); }
+      if (D.still) return false;
+    });
+    // Fireflies are points, not triangles.
+    mF.draw = function () { gl.bindVertexArray(fv); gl.drawArrays(gl.POINTS, 0, ff.length / 4); };
+    var fv = gl.createVertexArray(); gl.bindVertexArray(fv); gl.bindBuffer(gl.ARRAY_BUFFER, mF.bufs[0]); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
+    if (D.still) { addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake); }
+  }
+
+  function rings() {
+    var c = document.getElementById('rings'); if (!c) return;
+    var x = c.getContext('2d'), n = 3, shown = 3;
+    function draw() {
+      var s = c.width = c.height = Math.round(c.clientWidth * Math.min(2, devicePixelRatio)), m = s / 2, r0 = s * .47; x.translate(m, m);
+      function ring(r, w, col, fill) { x.beginPath(); for (var a = 0; a <= 180; a++) { var t = a / 180 * 6.2832, k = r * (1 + .022 * Math.sin(t * 3 + 1) + .014 * Math.sin(t * 7 + r * .01)); x.lineTo(Math.cos(t) * k, Math.sin(t) * k); } x.closePath(); if (fill) { x.fillStyle = fill; x.fill(); } if (col) { x.strokeStyle = col; x.lineWidth = w; x.stroke(); } }
+      ring(r0, 0, null, '#4b2f2a');
+      for (var i = 8; i >= 1; i--) { var r = r0 * .95 * (i / 8), on = i <= shown + .001; ring(r, s * .006, on ? '#8a4b2c' : '#e582a4', on ? (i % 2 ? '#ffcf8a' : '#f7b566') : '#f8bdd0'); if (on) for (var j = 1; j < 5; j++) ring(r - r0 * .119 * j / 5, s * .0022, '#c97f45'); }
+      if (shown % 1) { ring(r0 * .95 * shown / 8, s * .006, '#8a4b2c', '#ffcf8a'); for (i = Math.floor(shown); i >= 1; i--) ring(r0 * .95 * i / 8, s * .006, '#8a4b2c', i % 2 ? '#ffcf8a' : '#f7b566'); }
+      x.beginPath(); x.moveTo(0, 0); x.lineTo(r0 * .5, -r0 * .82); x.lineTo(r0 * .56, -r0 * .76); x.fillStyle = '#4b2f2a'; x.fill();
+    }
+    var go = 0; function step() { shown += (n - shown) * .18; if (Math.abs(n - shown) < .01) shown = n; draw(); go = shown === n ? 0 : requestAnimationFrame(step); }
+    document.addEventListener('episode', function (e) { n = e.detail; if (D.still) shown = n; if (!go) go = requestAnimationFrame(step); });
+    addEventListener('resize', draw); draw();
+  }
+})();
+</script>
+</body>
+</html>
