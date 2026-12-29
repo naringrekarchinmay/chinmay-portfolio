@@ -34,7 +34,7 @@
   <div class="wrap">
     <span class="badge wip">Work in progress</span><br><p class="eyebrow">Machine Learning · Race Analytics</p>
     <h1 class="display">F1 Pit Strategy ML: 2025 Season</h1>
-    <p class="lede">Can we predict whether a driver will pit in the next 3 laps, using what's known up to the current lap? This pipeline tests that question on every race of the 2025 F1 season using FastF1 data. The answer so far: only weakly.</p>
+    <p class="lede">Can we predict whether a driver will pit in the next 3 laps, mostly from what's known up to the current lap? This pipeline tests that question on every race of the 2025 F1 season using FastF1 data. The answer so far: only weakly.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="https://github.com/naringrekarchinmay/f1-pit-strategy-ml" target="_blank" rel="noopener">GitHub Repo</a>
       
@@ -46,7 +46,7 @@
   <div class="wrap-narrow">
     <div class="prose reveal">
       <p>Pit strategy is one of the biggest levers a team controls during a race, and timing is most of it. When a driver comes in depends on tyre degradation, stint length, track position, and whether a safety car or VSC window just opened up. This project started as a Monaco 2025 lap-time case study and grew into a pipeline that loads any 2025 race.</p>
-      <p>It covers 24 races, roughly 26,700 laps, 21 drivers, and 10 teams. The pipeline puts lap data into one schema, builds features meant to avoid leakage (race progress, stint, tyre life, backward-looking pit history, track status), and trains three classifiers. Validation holds whole races out of training with <code>GroupShuffleSplit</code>, since shuffling rows would let the model see laps from the race it is tested on.</p>
+      <p>It covers 24 races, roughly 26,700 laps, 21 drivers, and 10 teams. The pipeline puts lap data into one schema, builds features meant to avoid leakage (race progress, stint, tyre life, backward-looking pit history, track status), and trains three classifiers. Validation holds whole races out of training with <code>GroupShuffleSplit</code>, since shuffling rows would let the model see laps from the race it is tested on. Two features are not strictly known in the moment: total laps (and so lap percentage, the top-ranked feature) comes from the laps actually run, and the pit-lap flag describes the lap still in progress.</p>
       <p>The dashboard has five pages: project overview, track explorer, strategy comparison, model predictions, and explainability. The original Monaco notebooks and data are still in the repository. These are exploratory baselines, not strategy software, and the app is not deployed.</p>
     </div>
   </div>

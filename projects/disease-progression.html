@@ -118,7 +118,7 @@
     <div class="section-head reveal">
       <p class="eyebrow accent">Research question 3</p>
       <h2 class="headline">Can a learned policy beat fixed schedules?</h2>
-      <p class="lede">In the simulator, sometimes. The table shows the learned policy minus the best fixed policy, in dollars per patient (discounted, 2018 to 2024). Beta is how much the labs reveal, on a relative scale.</p>
+      <p class="lede">In the simulator, sometimes. The table shows the learned policy minus the best fixed policy, in dollars per patient (discounted, 2018 to 2024). Beta is how much the labs reveal, on a relative scale. These are the base settings, with three replicates pooled.</p>
     </div>
     <div class="reveal" style="overflow-x:auto">
       <table class="result-table">
@@ -134,7 +134,7 @@
     </div>
     <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px"><strong>The headline cost was moved from $50 to $200 per month after seeing results</strong>, because at $50 never measuring was the best policy. The pre-registered rule, which also requires a win across the other settings varied, is met when beta is at least 0.5 and the cost at least $200. A stricter interval, added after the run, narrows that to beta at least 1 at $200 or more, or beta 0.5 at $400. At beta 1 and $200 the policy measures less often than a yearly schedule and detects disease somewhat later.</p>
     
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px"><strong>One planned sanity check failed.</strong> With uninformative labs the learned policy should not win. With the delay to clinical diagnosis stretched by half, it won by $139 at $200.</p>
+    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px"><strong>One planned sanity check failed.</strong> The check covered costs up to $200: with uninformative labs the learned policy should not win there. With the delay to clinical diagnosis stretched by half, it won by $139 at $200. Its win at $400 with uninformative labs (+267 in the table) was disclosed before the run.</p>
     
     <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">Logged data is not always enough to tell. Importance sampling broke down for the learned policies: at most 27 of 100,000 logged patients matched a policy at every decision, and its median error was 19% (largest 46%). Fitted Q-evaluation had a median error of 3.6% and picked the best policy in all 10 settings, but was off by up to 76% for never measuring, which the logs barely cover. This test used one seed.</p>
     
