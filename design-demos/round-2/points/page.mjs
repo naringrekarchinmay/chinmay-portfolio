@@ -2,7 +2,7 @@ import * as c from '../shared/content.mjs';
 const fonts = 'family=Anybody:wdth,wght@50..150,300..900';
 const nav = h => `<header class="top"><a class="me" href="${h}#main">Chinmay Naringrekar</a><nav aria-label="Main"><a href="${h}#apps">Apps</a><a href="${h}#ml">Machine learning</a><a href="${h}#dash">Dashboards</a><a href="${h}#about">About</a><a href="${h}#contact">Contact</a></nav></header>`;
 const step = p => `<section class="step" data-form="${p.slug}"><div><h3>${p.name}</h3><p class="kind">${p.kind}${p.wip ? ', work in progress' : ''}</p><p>${p.text}</p>${c.linkRow(p)}</div></section>`;
-export const home = c.page({ title: 'Data Portrait, Chinmay Naringrekar', fonts, theme: '#123c9c', cls: 'home', js: ['../shared/gl.js', 'face.js', 'main.js'], body: `
+export const home = c.page({ title: 'Data Portrait, Chinmay Naringrekar', fonts, theme: '#000000', cls: 'home', js: ['../shared/gl.js', 'face.js', 'main.js'], body: `
 ${nav('')}<canvas id="cloud" role="img" aria-label="Portrait of Chinmay Naringrekar drawn from thousands of points"></canvas>
 <main id="main">
 <section class="step hero" data-form="face"><div><h1>${c.headline}</h1><p>${c.intro}</p><p class="cta"><a class="btn" href="#apps">See the work</a><a href="${c.gh}">GitHub</a><a href="${c.li}">LinkedIn</a></p></div></section>
@@ -14,7 +14,7 @@ ${nav('')}<canvas id="cloud" role="img" aria-label="Portrait of Chinmay Naringre
 <section class="step" id="contact" data-form="wave"><div><h2 class="huge">Let's connect.</h2><p>${c.contactText}</p><p class="cta"><a class="btn" href="${c.mail}">Email me</a><a href="${c.li}">LinkedIn</a><a href="${c.gh}">GitHub</a></p></div></section>
 </main>` });
 const s = c.ss;
-export const project = c.page({ title: 'Spoiler Safe, Data Portrait', fonts, theme: '#123c9c', cls: 'proj', js: ['../shared/gl.js', 'face.js', 'main.js'], body: `
+export const project = c.page({ title: 'Spoiler Safe, Data Portrait', fonts, theme: '#000000', cls: 'proj', js: ['../shared/gl.js', 'face.js', 'main.js'], body: `
 ${nav('index.html')}
 <main id="main">
 <section class="phero"><canvas id="cloud" data-one="episodes" role="img" aria-label="Eight bands of points, one per episode. Bands after the chosen episode fall away."></canvas><div><h1>${s.name}</h1><p class="lede">${s.lede}</p>${c.filter()}<p class="cta"><a class="btn" href="${s.repo}">View on GitHub</a><a href="#results">See the results</a></p></div></section>

@@ -43,7 +43,7 @@
   function target() { if (one) return 0; var y = scrollY + innerHeight / 2; if (y <= mid[0]) return 0; for (var i = 0; i < mid.length - 1; i++) if (y < mid[i + 1]) { var f = (y - mid[i]) / (mid[i + 1] - mid[i]); return i + D.clamp((f - .3) / .4, 0, 1); } return mid.length - 1; }
   // Build the remaining shapes a few at a time while the page is idle.
   var todo = names.slice(); (window.requestIdleCallback || function (f) { return setTimeout(f, 60); })(function go() { var n = todo.shift(); if (n) { buf(n); (window.requestIdleCallback || setTimeout)(go); } });
-  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(18 / 255, 60 / 255, 156 / 255, 1);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 1);
   function spin(n, t) { return n === 'face' ? px * .55 : (n === 'globe' || n === 'disease-progression') ? t * .16 + px : Math.sin(t * .35) * .32 + px * .7; }
   var wake = D.loop(cv, function (t, dt) {
     if (!t0) t0 = t; var to = target(), k = 1 - Math.exp(-dt / 140); pos = first || D.still ? to : pos + (to - pos) * k; first = false; px += (mx - px) * .05; py += (my - py) * .05; ep += (epT - ep) * (D.still ? 1 : 1 - Math.exp(-dt / 150));
