@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoiler Safe, Portrait</title><meta name="robots" content="noindex"><meta name="theme-color" content="#14171d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img,video,canvas{display:block;max-width:100%}img,video{height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:inherit}
+.table{overflow-x:auto}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:99;background:#000;color:#fff;padding:.7rem 1rem}.skip:focus{top:1rem}
+.filter input{width:100%;height:2.75rem;cursor:grab}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style><style>
+:root{--bg:#14171d;--panel:#1f242d;--line:#3a414e;--silver:#eceef1;--mid:#b0b7c3;--amber:#ffab4a;--pad:clamp(1.25rem,4.4vw,4.5rem);--big:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+body{font:400 1.125rem/1.6 "Sofia Sans",system-ui,sans-serif;background:var(--bg);color:var(--mid)}
+html{background:var(--bg);scrollbar-color:var(--mid) var(--bg);color-scheme:dark}::selection{background:var(--amber);color:#14171d}:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+h1,h2{font-family:var(--big);font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.012em;color:var(--silver)}
+h2{font-size:clamp(3.4rem,8vw,6rem);max-width:15ch;margin-bottom:3.5rem}h3{font-weight:700;color:var(--silver);line-height:1.15}h3 a{text-decoration:none}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.top{position:absolute;inset:0 0 auto;z-index:6;display:flex;align-items:center;gap:2rem;padding:1.5rem var(--pad);color:var(--silver);font-weight:600}.top nav{display:flex;gap:1.8rem;margin-left:auto}.top a{text-decoration:none}.top nav a:hover{color:var(--amber)}.me{font-weight:700;font-size:1.15rem}
+.btn{display:inline-flex;align-items:center;gap:.8rem;background:linear-gradient(100deg,#c9cdd4,#fbfcfd 45%,#b8bdc7);background-size:220% 100%;color:#14171d;font-weight:700;padding:.75rem 1.3rem;text-decoration:none;border-radius:.25rem;transition:background-position .6s cubic-bezier(.16,1,.3,1)}.btn:hover{background-position:100% 0}.btn svg{width:1.1rem;height:1.1rem;stroke-width:2;transition:transform .3s}.btn:hover svg{transform:translate(.15rem,-.15rem)}.btn.dark{background:#14171d;color:var(--silver)}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;margin-top:1.4rem;font-weight:700;color:var(--silver)}
+.hero{position:relative;height:100svh;min-height:44rem;overflow:hidden;--mx:62%;--my:18%;background:linear-gradient(180deg,#1b2029,#14171d 78%)}
+.glow{position:absolute;width:92vh;aspect-ratio:1;right:4vw;top:-8vh;background:radial-gradient(closest-side,#8b94a6,#4c5464 45%,#1b202900);opacity:.85;transform:translate3d(var(--gx,0),var(--gy,0),0);animation:lights 1.8s .15s cubic-bezier(.16,1,.3,1) both}
+@keyframes lights{from{opacity:0}}
+.arc{position:absolute;width:74vh;right:calc(4vw + 6vh);top:8vh;color:#d9dde4;stroke-width:1.4;transform:rotate(-60deg)}.arc circle{stroke-dasharray:.42 1;animation:draw 2.4s .5s cubic-bezier(.16,1,.3,1) both}@keyframes draw{from{stroke-dasharray:0 1}}
+.hero h1{position:absolute;left:var(--pad);top:max(5.6rem,11.5vh);font-size:min(13vw,13.8vh);z-index:1}
+.hero h1 span{display:block;width:max-content;padding-right:.1em;background:linear-gradient(172deg,#fff 12%,#c3c8d1 48%,#7f8795 88%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.1s cubic-bezier(.16,1,.3,1) both}.hero h1 span:nth-child(2){animation-delay:.08s}.hero h1 span:nth-child(3){animation-delay:.16s}.hero h1 span:nth-child(4){animation-delay:.24s}.hero h1 span:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{transform:translateY(38%);opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(-10% -10% -10% -10%)}}
+.me-pic{position:absolute;z-index:2;right:max(-3vw,calc(50vw - 56rem));bottom:0;width:min(88vh,60vw);aspect-ratio:1;transform:translate3d(var(--px,0),0,0);-webkit-mask:linear-gradient(#000 74%,transparent 99%);mask:linear-gradient(#000 74%,transparent 99%);pointer-events:none;animation:lights 1.5s .35s both}
+.me-pic img{position:absolute;inset:0;width:100%;height:100%}.me-pic .warm{-webkit-mask:radial-gradient(circle 17rem at var(--mx) var(--my),#000,transparent);mask:radial-gradient(circle 17rem at var(--mx) var(--my),#000,transparent)}
+.intro{position:absolute;z-index:3;left:var(--pad);bottom:2rem;max-width:min(38rem,48vw);color:#d3d8e0}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);margin:0 var(--pad);background:var(--panel);border-radius:.6rem;position:relative;z-index:4}.strip li{padding:1.7rem 2rem;display:grid;gap:.2rem}.strip li+li{border-left:1px solid var(--line)}.strip b{font:900 3rem/.9 var(--big);text-transform:uppercase;color:var(--silver)}
+.work,.ml,.dash,.about,.block{padding:8rem var(--pad)}
+.kind{color:var(--amber);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:1.4rem}.card{position:relative;grid-column:span 5;background:var(--panel);border-radius:.6rem;overflow:hidden;display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.16,1,.3,1)}.card:nth-child(1),.card:nth-child(4){grid-column:span 7}.card:nth-child(5){grid-column:1/-1}
+.card .pic{aspect-ratio:16/9;overflow:hidden;background:#0c0e12}.card:nth-child(1) .pic,.card:nth-child(4) .pic{aspect-ratio:16/8}.card .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:transform 1s cubic-bezier(.16,1,.3,1)}.card:hover .pic img{transform:scale(1.045)}.card .txt{padding:1.6rem 5rem 1.9rem 1.8rem}.card h3{font-size:2rem}.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}.card .txt p+p{margin-top:.6rem}
+.go{position:absolute;right:1.5rem;bottom:1.6rem;width:3rem;height:3rem;border:1.5px solid var(--silver);border-radius:50%;display:grid;place-items:center;color:var(--silver);transition:background .3s,color .3s}.go svg{width:1.3rem}.card:hover .go{background:var(--amber);border-color:var(--amber);color:#14171d}
+.card.plain .txt{display:grid;grid-template-columns:20rem 1fr;gap:.2rem 3rem;padding-block:2.4rem}.card.plain .txt p:last-child{grid-area:1/2/3/3;margin:0}
+.held{background:#0c0e12;padding-top:8rem}.held>h2{padding:0 var(--pad);margin:0;max-width:22ch}
+.fix{height:210vh}.fix .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);overflow:hidden}
+.claim,.truth{font:900 clamp(3rem,9.4vw,9.6rem)/.9 var(--big);text-transform:uppercase;letter-spacing:-.012em}.claim s{text-decoration:none;position:relative;color:#7b8493;display:inline-block}.claim s::after{content:"";position:absolute;left:-1.5%;right:-1.5%;top:48%;height:.09em;background:var(--amber);transform:scaleX(var(--a,1)) rotate(-1.1deg);transform-origin:0 50%}
+.truth{color:var(--silver);clip-path:inset(-10% calc(100% - var(--b,1)*102%) -10% 0)}.why{max-width:43rem;margin-top:2.4rem;opacity:var(--c,1);transform:translateY(calc((1 - var(--c,1))*1.5rem));color:#d3d8e0}.why a{display:inline-block;margin-top:.9rem;font-weight:700;color:var(--amber)}
+.ml li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2rem 4rem;padding:2rem 0;border-top:1px solid var(--line);align-items:baseline;isolation:isolate}.ml li::before{content:"";position:absolute;inset:0 calc(var(--pad)*-1);background:var(--amber);transform:scaleY(0);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.16,1,.3,1);z-index:-1}.ml h3{font:900 clamp(2.6rem,5.4vw,4.8rem)/.88 var(--big);text-transform:uppercase}.ml h3 a::after{content:"";position:absolute;inset:0}
+@media(hover:hover){.ml li:hover::before{transform:none}.ml li:hover,.ml li:hover *{color:#14171d}}
+.dash{background:var(--panel)}.dash ul{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 3.4rem}.dash h3{font-size:1.5rem}.dash h3 a{text-decoration:underline}.dash li p:last-child{margin-top:.4rem}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:start}.about h2{margin-bottom:2rem}.about p+p{margin-top:1.2rem}.creds{margin-top:2.4rem;display:grid;gap:.9rem}.creds li{display:grid}.creds b{color:var(--silver);font-weight:700}
+.kit{background:var(--panel);border-radius:.6rem;padding:2.4rem}.kit>h3{font-size:1.7rem;margin-bottom:1.6rem}.kit dl{display:grid;gap:1.8rem}.kit dl>div{display:grid;grid-template-columns:2.6rem 1fr;gap:0 1.3rem}.kit svg{grid-row:1/3;width:2.6rem;color:var(--amber);stroke-width:1.3}.kit dt{font-weight:700;color:var(--silver);font-size:1.2rem}
+.end{position:relative;overflow:hidden;margin:0 var(--pad) var(--pad);border-radius:.6rem;background:#c5cad3;color:#22262e;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:end;padding:4rem clamp(1.5rem,4vw,4rem)}.end i{position:absolute;inset:-50% -20%;background:linear-gradient(105deg,transparent 38%,#fff 50%,transparent 62%);transform:translateX(-60%);animation:sheen 7s ease-in-out 2 alternate both}@keyframes sheen{to{transform:translateX(60%)}}.end h2,.end>div{position:relative}.end h2{color:#14171d;margin:0;font-size:clamp(4rem,11vw,6rem)}.end .cta{color:#14171d}
+/* project page */
+.phero{position:relative;height:100svh;min-height:44rem;overflow:hidden;background:linear-gradient(180deg,#1b2029,#14171d);perspective:1600px}.phero .glow{left:50%;right:auto;margin-left:-46vh;top:8vh}
+.phero h1{position:absolute;left:0;right:0;top:max(5.5rem,11vh);text-align:center;font-size:min(21.5vw,41vh);background:linear-gradient(175deg,#fff 15%,#aeb5c1 60%,#6e7686);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s cubic-bezier(.16,1,.3,1) both}
+.laptop{position:absolute;left:50%;bottom:7vh;width:min(62vw,98vh);margin-left:calc(min(62vw,98vh)/-2);transform-style:preserve-3d;transform:rotateX(calc(6deg - var(--s,0)*6deg)) translateY(calc(var(--s,0)*-4vh))}
+.lid{border:.7rem solid #0a0c0f;border-radius:.9rem .9rem 0 0;outline:1px solid #58606f;background:#000;transform-origin:50% 100%;animation:open 1.7s .45s cubic-bezier(.16,1,.3,1) both}@keyframes open{from{transform:rotateX(-88deg)}}.lid img{width:100%;border-radius:.3rem}
+.base{height:1.1rem;margin:0 -7%;background:linear-gradient(#e4e7ec,#8c94a3 45%,#3e4552);border-radius:.15rem .15rem 1.2rem 1.2rem;position:relative;box-shadow:0 2.2rem 2.6rem -.6rem #000a}.base::after{content:"";position:absolute;left:43%;right:43%;top:0;height:.4rem;background:#767e8d;border-radius:0 0 .4rem .4rem}
+.open{padding:4rem var(--pad) 0;display:flex;justify-content:space-between;gap:3rem;align-items:end}.lede{font-size:clamp(1.3rem,2.1vw,1.75rem);line-height:1.42;color:var(--silver);max-width:46ch}.open .cta{white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5rem;padding:8rem var(--pad);align-items:start}.prose{font-size:1.22rem;max-width:62ch}.prose p+p{margin-top:1.3rem}.prose strong{color:var(--silver)}.panel{background:var(--panel);border-radius:.6rem;padding:2.4rem}.panel h2{font-size:3.4rem;margin-bottom:1.4rem}
+.filter label{color:var(--silver);font-weight:700}.filter input{accent-color:var(--amber)}.filter ol{display:grid;gap:.45rem;color:var(--silver)}.filter b{color:var(--mid);font-weight:600}.filter .later span{color:transparent;background:#0c0e12;user-select:none;border-radius:.15rem}.filter li span{transition:background .4s}.note{margin-top:1.3rem;font-size:.98rem;max-width:85ch}
+.full video{width:100%}.full figcaption{padding:1rem var(--pad)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 3.4rem}.feat h3,.dead h3,.build h3{font-size:1.5rem;margin-bottom:.5rem}
+.shots{display:grid;gap:1.4rem;padding:0 var(--pad);grid-template-columns:1fr 1fr}.shot:last-child{grid-column:1/-1}.shot img{width:100%;border-radius:.6rem}figcaption{margin-top:.8rem}
+.block .lede{margin:-2rem 0 2.5rem}td,th{padding:1.2rem 1.4rem 1.2rem 0;border-top:1px solid var(--line);vertical-align:top}thead th{border:0;font-weight:600}tbody th{color:var(--silver);font-weight:600}td:nth-child(2){font:900 2.5rem/.95 var(--big);color:var(--silver);text-transform:uppercase;min-width:13rem}.hi td:nth-child(2){color:var(--amber)}
+.threw{background:#0c0e12}.dead{display:grid;gap:0}.dead li{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;padding:1.8rem 0;border-top:1px solid var(--line)}.dead h3{font:900 clamp(2.2rem,4.4vw,3.8rem)/.9 var(--big);text-transform:uppercase;color:#7b8493;text-decoration:line-through var(--amber) .08em}
+.build{display:grid;grid-template-columns:repeat(3,1fr);gap:2.8rem 3.4rem;counter-reset:n}.build li{counter-increment:n}.build h3::before{content:counter(n) ". ";color:var(--amber)}
+.spec div{display:grid;grid-template-columns:12rem 1fr;gap:2rem;padding:1rem 0;border-top:1px solid var(--line)}.spec dt{color:var(--silver);font-weight:700}.tools{margin-top:1.5rem}
+@media(max-width:860px){.top nav{display:none}.top .btn{margin-left:auto}.hero{height:auto;min-height:0;padding:6rem var(--pad) 3rem}.hero h1{position:static;font-size:19.2vw}.hero h1 span{padding-right:0}.me-pic{position:relative;right:auto;width:112%;margin:-1vw -6% 0}.glow{top:20vw;width:120vw;right:-20vw}.arc{width:88vw;top:62vw;right:4vw}.intro{position:relative;left:0;bottom:0;max-width:none;margin-top:-3.2rem}.strip,.cards,.dash ul,.about,.end,.two,.feat,.shots,.build,.dead li,.ml li{grid-template-columns:minmax(0,1fr)}.strip li+li{border-left:0;border-top:1px solid var(--line)}.card,.card:nth-child(n){grid-column:auto}.card.plain .txt{display:block}.work,.ml,.dash,.about,.block{padding-block:5rem}.about,.two{gap:3rem}.ml li{gap:.8rem}.dead li{gap:.8rem}.fix{height:180vh}.claim,.truth{font-size:16vw}.claim s{text-decoration:line-through var(--amber) .08em}.claim s::after{display:none}.phero{height:auto;min-height:0;padding:6rem 0 4rem}.phero h1{position:static;font-size:29vw}.laptop{position:relative;bottom:0;width:84vw;margin:2rem 0 0 -42vw}.open{display:block;padding-top:1rem}.shot:last-child{grid-column:auto}.spec div{grid-template-columns:1fr;gap:.2rem}h2{margin-bottom:2.4rem}}
+@media(prefers-reduced-motion:reduce){.fix{height:auto}.fix .pin{position:static;height:auto;padding-block:5rem}}
+</style>
+</head>
+<body class="proj">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><a class="me" href="index.html#main">Chinmay Naringrekar</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#ml">Machine learning</a><a href="index.html#dash">Dashboards</a><a href="index.html#about">About</a></nav><a class="btn" href="index.html#contact">Contact</a></header>
+<main id="main">
+<section class="phero" id="hero"><div class="glow" aria-hidden="true"></div><h1>Spoiler Safe</h1><div class="laptop"><div class="lid"><img src="../shared/shots/spoiler-safe-home.webp" alt="Spoiler Safe home page with a row of drawn show covers" width="2560" height="1520"></div><div class="base"></div></div></section>
+<section class="open"><p class="lede">Look it up without finding out. Tell Spoiler Safe the last episode you finished, then look up a character or ask a question. It works only from the episodes behind you.</p><p class="cta"><a class="btn" href="https://github.com/naringrekarchinmay/spoiler-safe">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a href="#results">See the results</a></p></section>
+<section class="two"><div class="prose"><p>You are three episodes in and can't remember who someone is. You search the name, and the first result tells you how they die. Asking an AI model carries the same risk, because it has already read the whole plot.</p><p>Telling a model to avoid spoilers is only a request. Spoiler Safe doesn't rely on one. Every piece of story text is stored with the episode that reveals it, and <strong>later episodes are filtered out in the database before anything reaches the model</strong>. Character cards need no model at all. They are sentences from the summaries, up to your episode.</p><p>That leaves one gap: a model may remember a famous show from its training. So every sentence of an answer must come with a quote, and code checks that the quote is in the text the model was given. This lowers the risk but can't remove it, so I measured what is left.</p><p>It started as a tool for me and a few friends. The public version covers 18 shows and 3 games.</p></div><div class="panel"><h2>What it lets you see</h2><div class="filter" data-filter><label for="ep">Last episode you finished: <output>3</output></label><input id="ep" type="range" min="1" max="8" value="3"><ol><li><b>Episode 1</b> <span>Mara takes the night job at the lighthouse.</span></li><li><b>Episode 2</b> <span>A stranger called Finn rows ashore and asks for a room.</span></li><li><b>Episode 3</b> <span>Mara finds the old keeper&rsquo;s logbook, with pages cut out.</span></li><li class="later"><b>Episode 4</b> <span aria-hidden="true">Finn knows the name of the missing keeper.</span></li><li class="later"><b>Episode 5</b> <span aria-hidden="true">The missing pages turn up in Finn&rsquo;s coat.</span></li><li class="later"><b>Episode 6</b> <span aria-hidden="true">Finn is the keeper&rsquo;s son.</span></li><li class="later"><b>Episode 7</b> <span aria-hidden="true">The lamp goes out, and a ship is due.</span></li><li class="later"><b>Episode 8</b> <span aria-hidden="true">Mara lights it by hand and the ship comes home.</span></li></ol><p class="note">A made-up story, to show the idea. In the real tool the later rows are never fetched at all.</p></div></div></section>
+<section class="full"><figure class="film"><video controls playsinline preload="none" poster="../../../projects/assets/spoiler-safe/film-poster.jpg" width="1920" height="1080"><source src="../../../projects/assets/spoiler-safe/spoiler-safe-film.mp4" type="video/mp4"></video><figcaption>A 72-second film, recorded from the real site. It shows only the start of the first episode of Squid Game. The voice is synthetic, generated on my own computer with the open-source Kokoro model.</figcaption></figure></section>
+<section class="block"><h2>What it does.</h2><ul class="feat"><li><h3>Stops where you stopped</h3><p>The last episode you finished is a required part of every database query. Leaving it out is an error, not a leak.</p></li><li><h3>Cards without a model</h3><p>Look up a character and see the summary sentences that name them, in order, up to your episode. Nothing is generated.</p></li><li><h3>Answers that quote</h3><p>Claude writes the answer and sends a quote with each sentence. A sentence whose quote is not in the text is dropped.</p></li><li><h3>Secret identities stay secret</h3><p>Two names for one person are two separate cards until the episode that connects them.</p></li><li><h3>No hint in a refusal</h3><p>Any question the text can&rsquo;t answer gets the same reply, so it never tells you that something is coming.</p></li><li><h3>Pinned sources</h3><p>The Wikipedia versions that were reviewed for hints are the versions it downloads, so a later edit can&rsquo;t slip a spoiler in.</p></li></ul></section>
+<section class="shots"><figure class="shot"><img src="../shared/shots/spoiler-safe-card.webp" alt="The card for Seong Gi-hun after episode 1 of Squid Game: one sentence about who he is, four people he is mentioned with, and a timeline that stops at episode 1." loading="lazy" decoding="async" width="2560" height="1520"><figcaption>A character card after episode 1. Every line is a source sentence, tagged with its episode.</figcaption></figure><figure class="shot"><img src="../shared/shots/spoiler-safe-too-early.webp" alt="The question Who wins the games, asked after episode 1. The reply is: Nothing up to Season 1, episode 1 answers that." loading="lazy" decoding="async" width="2560" height="1520"><figcaption>Asked too early. The reply is the same whether the answer comes later or never.</figcaption></figure><figure class="shot"><img src="../shared/shots/spoiler-safe-home.webp" alt="The home page: a row of show covers with Squid Game in front, under the heading What are you watching or playing." loading="lazy" decoding="async" width="2560" height="1520"><figcaption>The home page. The covers are drawn by the site, because the posters belong to the studios.</figcaption></figure></section>
+<section class="block" id="results"><h2>What held up.</h2><p class="lede">Two separate questions: does later text ever get through, and are the answers any good?</p><div class="table"><table><thead><tr><th scope="col">Measure</th><th scope="col">Spoiler Safe</th><th scope="col">Comparison</th></tr></thead><tbody><tr class="hi"><th scope="row">Later text getting through the filter</th><td>0 differences</td><td>1,101 stopping points and 84,183 cards, against copies with later episodes deleted</td></tr><tr><th scope="row">Right answers</th><td>62 of 65</td><td>59 of 62 for a local model (Qwen 3.5 9B)</td></tr><tr><th scope="row">Wrong or unsupported, where nothing answers yet</th><td>1 of 68</td><td>7 of 66 for the local model</td></tr><tr class="hi"><th scope="row">Guesses that roughly match a later event</th><td>0 of 133</td><td>1 of 128 for the local model</td></tr><tr><th scope="row">Sending everything up to your episode</th><td>64 of 65 right</td><td>60 of 65 with search, in the trial before the final version</td></tr><tr><th scope="row">Cost of a question</th><td>about $0.0007</td><td>stops at $1 a day</td></tr></tbody></table></div><p class="note">The filter test is from December 27, 2026. The answer tests are from December 22, on 133 questions across six shows, run once. An AI wrote the questions and marked the answers, knowing which model gave them, and no person has checked them yet. One of the six shows is not in the public version.</p></section>
+<section class="block threw"><h2>Ideas the tests threw out.</h2><ul class="dead"><li><h3>Search</h3><p>The usual design finds the best passages and sends only those. Whole summaries turned out to fit in one request, and sending all of them gave better answers. Search is now used only for local models that can&rsquo;t read that much.</p></li><li><h3>A second check on every sentence</h3><p>A local model reread each answer against its quote. The pass mark was set before the test: catch at least 2 of 4 risky guesses and lose no more than 3 of 116 right answers. It caught 1 and lost 12, so it was dropped.</p></li><li><h3>Built-in citations</h3><p>The first Claude version kept only the text marked as cited. That cut answers into fragments, and 54 of 65 were right. Asking for whole sentences, each with its own quote, brought it to 64.</p></li></ul></section>
+<section class="block"><h2>How it was built.</h2><ol class="build"><li><h3>Collect</h3><p>Download episode summaries from Wikipedia and TVmaze, at fixed versions, and stop if the episode count doesn&rsquo;t match.</p></li><li><h3>Tag</h3><p>Store every passage with the episode that reveals it. Text that can&rsquo;t be tied to an episode is left out.</p></li><li><h3>Review</h3><p>AI reviewers read the episodes for lines that look ahead, such as &ldquo;for the last time&rdquo;. Each fix is recorded with its reason.</p></li><li><h3>Name people</h3><p>List each character with the names they go by, and the episode where each name or identity becomes known.</p></li><li><h3>Answer</h3><p>Send Claude Haiku 5.5 the text up to the viewer&rsquo;s episode and nothing else. Check every quote, then show the answer with the episodes it came from.</p></li><li><h3>Test</h3><p>Run about 400 offline tests, then compare every title at every stopping point with a copy that has no later episodes.</p></li></ol></section>
+<section class="block"><h2>Project details.</h2><dl class="spec"><div><dt>Question</dt><dd>Can an AI answer questions about a story without giving away what comes next?</dd></div><div><dt>Data</dt><dd>Episode summaries from Wikipedia and TVmaze, under CC BY-SA 4.0</dd></div><div><dt>Scale</dt><dd>18 shows and 3 games in the public version, with 1,080 episodes and story sections</dd></div><div><dt>AI</dt><dd>Claude Haiku 5.5 for answers, or a local model through Ollama</dd></div><div><dt>Evaluation</dt><dd>A leak test at every stopping point, and 133 questions scored on two models</dd></div><div><dt>Known limits</dt><dd>Answers can still be wrong. The questions need checking by a person. No player has checked the three games.</dd></div><div><dt>Status</dt><dd>Working, and being tried by a few friends. There is no public live site, because the shows&rsquo; posters and photos belong to their owners.</dd></div></dl><p class="tools">Built with Python, SQLite, Claude API, Structured output, LLM evaluation, Ollama, JavaScript, HTML and CSS and pytest.</p></section>
+<section class="end"><i aria-hidden="true"></i><h2>Run it yourself.</h2><div><p>The code, the tests and the design notes are on GitHub. Looking up characters is free and needs no account.</p><p class="cta"><a class="btn dark" href="https://github.com/naringrekarchinmay/spoiler-safe">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a href="index.html#work">All work</a></p></div></section>
+</main>
+<script>
+// Shared helpers: motion preference, one scroll loop, in-view classes, the episode filter.
+window.D = (function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  document.querySelectorAll('[data-filter]').forEach(function (f) {
+    var r = f.querySelector('input'), o = f.querySelector('output'), li = f.querySelectorAll('li');
+    r.addEventListener('input', function () {
+      o.textContent = r.value;
+      li.forEach(function (l, i) {
+        var later = i >= +r.value; l.classList.toggle('later', later);
+        var s = l.querySelector('span'); later ? s.setAttribute('aria-hidden', 'true') : s.removeAttribute('aria-hidden');
+      });
+      f.dispatchEvent(new CustomEvent('episode', { detail: +r.value, bubbles: true }));
+    });
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-see]').forEach(function (e) { io.observe(e); });
+  // Runs fn every frame only while el is on screen and the tab is visible.
+  function loop(el, fn) {
+    var on = false, id = 0, last = 0;
+    function tick(t) { id = 0; var dt = Math.min(50, t - last || 16); last = t; if (fn(t, dt) !== false && on && !document.hidden) id = requestAnimationFrame(tick); }
+    function wake() { if (on && !id && !document.hidden) { last = performance.now(); id = requestAnimationFrame(tick); } }
+    new IntersectionObserver(function (e) { on = e[e.length - 1].isIntersecting; wake(); }).observe(el);
+    document.addEventListener('visibilitychange', wake);
+    return wake;
+  }
+  // 0 to 1 progress of an element taller than the screen.
+  function progress(el) { var r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); }
+  function rng(seed) { return function () { seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  return { still: still, clamp: clamp, loop: loop, progress: progress, rng: rng };
+})();
+</script>
+<script>
+(function () {
+  var hero = document.getElementById('hero');
+  if (!D.still) {
+    // The lamp: pointer position moves the warm light, the glow and the portrait by different amounts.
+    var tx = .62, ty = .2, x = .62, y = .2, moved = false, pic = document.querySelector('.me-pic');
+    hero.addEventListener('pointermove', function (e) { moved = true; tx = e.clientX / innerWidth; ty = e.clientY / innerHeight; }, { passive: true });
+    D.loop(hero, function (t) {
+      if (!moved) { tx = .66 + Math.sin(t / 2600) * .16; ty = .3 + Math.cos(t / 3300) * .12; }
+      x += (tx - x) * .07; y += (ty - y) * .07; var s = hero.style;
+      if (pic) { var w = innerWidth, r = pic.offsetLeft, n = pic.offsetWidth; s.setProperty('--mx', (x * w - r) / n * 100 + '%'); s.setProperty('--my', (y * hero.offsetHeight - pic.offsetTop) / n * 100 + '%'); }
+      s.setProperty('--gx', (x - .6) * 90 + 'px'); s.setProperty('--gy', (y - .3) * 60 + 'px'); s.setProperty('--px', (x - .6) * -22 + 'px');
+      s.setProperty('--s', D.clamp(scrollY / innerHeight, 0, 1));
+    });
+    // Corrections: scroll draws the strike, then uncovers the honest line.
+    document.querySelectorAll('[data-fix]').forEach(function (f) {
+      f.style.setProperty('--a', 0); f.style.setProperty('--b', 0); f.style.setProperty('--c', 0);
+      D.loop(f, function () { var p = D.progress(f), k = function (a, b) { var v = D.clamp((p - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }; f.style.setProperty('--a', k(.08, .34)); f.style.setProperty('--b', k(.36, .66)); f.style.setProperty('--c', k(.62, .8)); });
+    });
+    if (matchMedia('(hover:hover)').matches) document.querySelectorAll('.card').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.transform = 'perspective(1100px) rotateY(' + ((e.clientX - r.left) / r.width - .5) * 5 + 'deg) rotateX(' + (.5 - (e.clientY - r.top) / r.height) * 5 + 'deg)'; });
+      c.addEventListener('pointerleave', function () { c.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
