@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Staten Island Railway OTP Forecasting · Chinmay Naringrekar</title>
-<meta name="description" content="Forecasting Staten Island Railway on-time performance from 20 years of MTA Open Data. A rolling-origin evaluation across 119 one-step forecasts puts XGBoost, SARIMA, and Prophet in a statistical tie, all about 30% better than naive baselines, with calibrated prediction intervals, SHAP, and a live six-page Streamlit dashboard.">
+<meta name="description" content="Forecasting Staten Island Railway on-time performance from 20 years of MTA Open Data. Across 124 one-step forecasts, XGBoost, SARIMA, and Prophet are statistically tied. Includes an out-of-sample interval check, SHAP, and a live six-page Streamlit dashboard.">
 <meta name="color-scheme" content="dark light">
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <link rel="stylesheet" href="../css/style.css">
@@ -34,7 +34,7 @@
   <div class="wrap">
     <span class="badge wip">Work in progress</span><br><p class="eyebrow">Machine Learning · Transit Analytics</p>
     <h1 class="display">Staten Island Railway OTP Forecasting</h1>
-    <p class="lede">An end-to-end, explainable forecasting system for Staten Island Railway on-time performance, built on 20 years of MTA Open Data. It validates its own model ranking with a rolling-origin evaluation, and finds a more honest answer than a single hold-out first suggested.</p>
+    <p class="lede">A forecasting system for Staten Island Railway on-time performance, built on 20 years of MTA Open Data. It checks its own model ranking with a rolling-origin evaluation and finds that a single hold-out could not be trusted to pick a winner.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="https://staten-island-otp-forecasting.streamlit.app" target="_blank" rel="noopener">Live dashboard</a>
       <a class="btn btn-ghost" href="https://github.com/naringrekarchinmay/staten-island-otp-forecasting" target="_blank" rel="noopener">GitHub Repo</a>
@@ -45,10 +45,10 @@
 <section class="section">
   <div class="wrap-narrow">
     <div class="prose reveal">
-      <p>Most transit reporting looks backward: it tells you what on-time performance was. This project asks what OTP will be, why the model thinks so, and how confident it should be.</p>
-<p>Built entirely on MTA Open Data for the Staten Island Railway, the project runs through a multi-notebook pipeline: historical trend analysis, machine-learning prediction, recursive multi-month forecasting, SHAP-based explainability, and operational risk scoring. XGBoost is benchmarked against naive, moving-average, SARIMA, and Prophet baselines, residual-based prediction intervals give each forecast an error range, and a live six-page Streamlit dashboard, styled for an executive audience, delivers the results.</p>
-<p>The most interesting result is about evaluation, not the model. An initial six-month hold-out showed XGBoost beating the field by 18.7%, until five more months of data arrived and that lead evaporated. Re-run as a rolling-origin evaluation across 119 one-step-ahead forecasts, XGBoost, SARIMA, and Prophet come out statistically tied, each around 1.37 to 1.52 MAE and all roughly 30% better than the naive and moving-average baselines. No single sophisticated model dominates. The honest takeaway is that a short hold-out can rank models the way a longer one won't, which is why rolling-origin validation matters.</p>
-<p>It connects directly to my day job in transit operations analytics: turning raw reliability data into forward-looking, decision-ready insight, and reporting it honestly.</p>
+      <p>Most transit reporting looks backward: it tells you what on-time performance was. This project asks what OTP will be next month, why the model thinks so, and how far off it is likely to be.</p>
+      <p>It is built on MTA Open Data for the Staten Island Railway, January 2006 to November 2026. A notebook pipeline covers trend analysis, machine-learning prediction, recursive multi-month forecasting, SHAP explanations, and risk scoring. XGBoost is benchmarked against naive, moving-average, SARIMA, and Prophet forecasts, residual-based intervals give each forecast a range, and a six-page Streamlit dashboard presents the results.</p>
+      <p>The most useful result is about evaluation. A single six-month hold-out first showed XGBoost ahead by 18.7%. Across three data vintages XGBoost then ranked first, third, and first on that test, with only the window changing. A rolling-origin evaluation across 124 one-step forecasts puts XGBoost, SARIMA, and Prophet at 1.37 to 1.51 MAE, and no paired test separates XGBoost from the other two. All three have 29% to 35% lower error than the naive forecast, although for XGBoost that gap is borderline (p = 0.05).</p>
+      <p>It connects to my day job in transit operations analytics: turning reliability data into a forward view, and reporting how sure that view is.</p>
     </div>
   </div>
 </section>
@@ -60,12 +60,12 @@
       <h2 class="headline">What it does.</h2>
     </div>
     <div class="feature-grid">
-      <div class="feature reveal"><div class="f-icon" aria-hidden="true">📊</div><h4>Six-page dashboard</h4><p>Home, System Health, OTP Trends, AI Forecast, Scenario Lab, and Research pages give leadership the state of the railway at a glance.</p></div>
-<div class="feature reveal"><div class="f-icon" aria-hidden="true">🥊</div><h4>Rolling-origin benchmarking</h4><p>Across 119 one-step-ahead forecasts, XGBoost, SARIMA, and Prophet land in a statistical tie (about 1.37 to 1.52 MAE), all roughly 30% better than naive and moving-average baselines.</p></div>
-<div class="feature reveal"><div class="f-icon" aria-hidden="true">🔮</div><h4>Recursive forecasting</h4><p>A multi-month forecasting engine feeds each prediction back as a lag feature, projecting OTP 3 to 12 months ahead.</p></div>
-<div class="feature reveal"><div class="f-icon" aria-hidden="true">📏</div><h4>Calibrated uncertainty</h4><p>Residual-based prediction intervals achieve 79.5% and 89.7% actual coverage against 80% and 90% targets, so each forecast carries a calibrated error range.</p></div>
-<div class="feature reveal"><div class="f-icon" aria-hidden="true">🚦</div><h4>Operational risk scoring</h4><p>Forecasted months are classified Low / Medium / High risk (≥95%, 90 to 95%, <90% OTP) with a plain-language outlook message.</p></div>
-<div class="feature reveal"><div class="f-icon" aria-hidden="true">🧠</div><h4>Explainable AI with SHAP</h4><p>SHAP values reveal the drivers behind each prediction such as seasonality, delay rate, recent OTP momentum, and rolling trends.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">📊</div><h4>Six-page dashboard</h4><p>Home, System Health, OTP Trends, AI Forecast, Scenario Lab, and Research pages show the state of the railway.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🥊</div><h4>Rolling-origin benchmarking</h4><p>At each of 124 months, every model sees the data up to that month and forecasts the next. XGBoost, SARIMA, and Prophet are statistically tied at the top.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🔮</div><h4>Recursive forecasting</h4><p>Each prediction is fed back as a lag feature to project OTP 3 to 12 months ahead. Error compounds with the horizon.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">📏</div><h4>Uncertainty, checked</h4><p>80% and 90% intervals come from past residuals. Their quoted coverage is in-sample, so a separate out-of-sample check tests the same method on months it had not seen.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🚦</div><h4>Operational risk scoring</h4><p>Forecast months are classed Low (95% OTP or higher), Medium (90% to 95%), or High (below 90%) risk, with a plain-language outlook.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🧠</div><h4>Explainable AI with SHAP</h4><p>SHAP values show what drives each prediction: month, delay rate, recent OTP, and rolling trends.</p></div>
     </div>
   </div>
 </section>
@@ -75,16 +75,16 @@
     <div class="section-head reveal">
       <p class="eyebrow accent">The dashboard</p>
       <h2 class="headline">See it live.</h2>
-      <p class="lede">A six-page Streamlit app covering Home, System Health, OTP Trends, AI Forecast, Scenario Lab, and Research, deployed and running on Streamlit Community Cloud.</p>
+      <p class="lede">A six-page Streamlit app covering Home, System Health, OTP Trends, AI Forecast, Scenario Lab, and Research, deployed on Streamlit Community Cloud. The screenshots are from a local run of the current code and data.</p>
     </div>
     <figure class="viz-frame reveal" style="background:transparent">
-      <img src="assets/otp/dashboard_home.png" alt="OTP Intelligence dashboard home page showing on-time performance KPIs: 95.49% average OTP, 4.51% delay rate, 1.52-point rolling-origin MAE, and 79.5% interval coverage." loading="lazy" width="1600" height="1000">
+      <img src="assets/otp/dashboard_home.png" alt="OTP dashboard home page with four figures: 95.55% average OTP, 4.45% average delay rate, 1.51 point rolling-origin MAE, and 80.0% in-sample coverage for the 80% interval." loading="lazy" width="1600" height="1000">
     </figure>
-    <p class="viz-note reveal">Home: executive KPIs on 20 years of MTA Open Data, with the rolling-origin MAE and interval coverage surfaced up front.</p>
+    <p class="viz-note reveal">Home: headline figures from 20 years of MTA Open Data. The interval coverage shown here is in-sample.</p>
     <figure class="viz-frame reveal" style="background:transparent; margin-top:32px">
-      <img src="assets/otp/dashboard_forecast.png" alt="AI Forecast page projecting six months of OTP ahead with an 80% prediction interval, an average forecast of 98.04%, and a Low/Medium/High risk breakdown table." loading="lazy" width="1600" height="1000">
+      <img src="assets/otp/dashboard_forecast.png" alt="AI Forecast page with a six-month OTP forecast from November 2026, a shaded 80% prediction interval, an average forecast of 93.72%, and the start of a risk table." loading="lazy" width="1600" height="1000">
     </figure>
-    <p class="viz-note reveal">AI Forecast: recursive multi-month projection with an 80% prediction interval and Low / Medium / High risk scoring per month.</p>
+    <p class="viz-note reveal">AI Forecast: a recursive multi-month projection with an 80% interval and a risk level per month. It starts at November 2026 because the model's feature table ends in October. The plotted band has not been tested on unseen months.</p>
     <div class="btn-row reveal" style="justify-content:center; margin-top:32px">
       <a class="btn btn-primary" href="https://staten-island-otp-forecasting.streamlit.app" target="_blank" rel="noopener">Open the live dashboard</a>
     </div>
@@ -97,14 +97,16 @@
       <p class="eyebrow accent">Approach</p>
       <h2 class="headline">How it was built.</h2>
     </div>
-    <div class="steps"><div class="step reveal"><div class="step-num">01</div><div><h4>Data loading & review</h4><p>Ingest Staten Island Railway OTP data from the MTA Open Data portal and audit quality and coverage.</p></div></div>
-<div class="step reveal"><div class="step-num">02</div><div><h4>Cleaning & EDA</h4><p>Standardize the series, then explore seasonality, delay patterns, and long-run reliability trends.</p></div></div>
-<div class="step reveal"><div class="step-num">03</div><div><h4>Feature engineering</h4><p>Build time-series features: OTP and delayed-train lags, rolling averages, delay rate, year, month, quarter, season, and day-time category.</p></div></div>
-<div class="step reveal"><div class="step-num">04</div><div><h4>Model training & selection</h4><p>Benchmark Linear Regression, Random Forest, and XGBoost against SARIMA, Prophet, and simple baselines. XGBoost is carried forward as the ML forecaster, with one caveat established later: it does not statistically beat SARIMA or Prophet once the evaluation is done properly.</p></div></div>
-<div class="step reveal"><div class="step-num">05</div><div><h4>Explainability</h4><p>Apply SHAP to the final model so every forecast can answer not just “what?” but “why?”.</p></div></div>
-<div class="step reveal"><div class="step-num">06</div><div><h4>Recursive forecasting</h4><p>Project OTP 3 to 12 months ahead by feeding each prediction back as a lag feature, with Low / Medium / High risk scoring.</p></div></div>
-<div class="step reveal"><div class="step-num">07</div><div><h4>Rolling-origin validation</h4><p>Re-evaluate every model with a rolling-origin protocol (119 one-step-ahead forecasts plus expanding-window cross-validation), which overturns the short hold-out and shows XGBoost, SARIMA, and Prophet statistically tied.</p></div></div>
-<div class="step reveal"><div class="step-num">08</div><div><h4>Uncertainty, tests & dashboard</h4><p>Add residual-based prediction intervals, lock the pipeline behind a pytest suite with GitHub Actions CI, and ship everything as a deployed six-page Streamlit dashboard.</p></div></div></div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><div><h4>Data loading and review</h4><p>Ingest Staten Island Railway OTP data from the MTA Open Data portal and check quality and coverage.</p></div></div>
+      <div class="step reveal"><div class="step-num">02</div><div><h4>Cleaning and EDA</h4><p>Standardize the series, then explore seasonality, delay patterns, and long-run reliability trends.</p></div></div>
+      <div class="step reveal"><div class="step-num">03</div><div><h4>Feature engineering</h4><p>Build time-series features: OTP and delayed-train lags, rolling averages, delay rate, year, month, quarter, season, and day-time category.</p></div></div>
+      <div class="step reveal"><div class="step-num">04</div><div><h4>Model training and selection</h4><p>Compare Linear Regression, Random Forest, and XGBoost, plus SARIMA, Prophet, and simple baselines. XGBoost is carried forward as the machine-learning forecaster, though later testing shows it does not statistically beat SARIMA or Prophet.</p></div></div>
+      <div class="step reveal"><div class="step-num">05</div><div><h4>Explainability</h4><p>Apply SHAP to the final model so a forecast can answer "why?" as well as "what?".</p></div></div>
+      <div class="step reveal"><div class="step-num">06</div><div><h4>Recursive forecasting</h4><p>Project OTP 3 to 12 months ahead by feeding each prediction back as a lag feature, with Low, Medium, or High risk scoring.</p></div></div>
+      <div class="step reveal"><div class="step-num">07</div><div><h4>Rolling-origin and window checks</h4><p>Re-evaluate six models on 124 one-step forecasts, then study how much the choice of hold-out window decides the winner.</p></div></div>
+      <div class="step reveal"><div class="step-num">08</div><div><h4>Intervals, tests, and dashboard</h4><p>Add residual-based intervals and check them out of sample, cover the pipeline with pytest and GitHub Actions CI, and deploy the six-page dashboard.</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -113,21 +115,37 @@
     <div class="section-head reveal">
       <p class="eyebrow accent">Results</p>
       <h2 class="headline">How it performs.</h2>
-      <p class="lede">Mean absolute error across 119 rolling one-step-ahead forecasts, the evaluation that survives when more data arrives.</p>
+      <p class="lede">Mean absolute error, in OTP points, across 124 rolling one-step forecasts.</p>
     </div>
-    <table class="result-table reveal">
-      <thead>
-        <tr><th>Model</th><th>Rolling-origin MAE</th><th>Verdict</th></tr>
-      </thead>
-      <tbody>
-        <tr class="highlight"><td>SARIMA</td><td>1.37</td><td>Statistical tie <span class="check">&#10003;</span></td></tr>
-        <tr class="highlight"><td>Prophet</td><td>1.49</td><td>Statistical tie <span class="check">&#10003;</span></td></tr>
-        <tr class="highlight"><td>XGBoost</td><td>1.52</td><td>Statistical tie <span class="check">&#10003;</span></td></tr>
-        <tr><td>Naive Baseline</td><td>2.18</td><td>~30% worse</td></tr>
-        <tr><td>3-Month Moving Average</td><td>2.27</td><td>~30% worse</td></tr>
-      </tbody>
-    </table>
-    <p class="viz-note reveal">A single six-month hold-out first ranked XGBoost 18.7% ahead; five more months of data erased that lead. Under rolling-origin evaluation the three sophisticated models are statistically indistinguishable, and all clearly beat the naive and moving-average baselines. Across five expanding-window cross-validation folds (2010 to 2026) MAE averaged 2.11 ± 0.59, and residual-based prediction intervals reached 79.5% and 89.7% coverage against 80% and 90% targets.</p>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="result-table">
+        <thead><tr><th>Model</th><th>MAE</th><th>Paired test against XGBoost</th></tr></thead>
+        <tbody>
+        <tr class="highlight"><td>SARIMA</td><td>1.37</td><td>Tie (p = 0.06)</td></tr>
+        <tr class="highlight"><td>Prophet</td><td>1.50</td><td>Tie (p = 0.91)</td></tr>
+        <tr class="highlight"><td>XGBoost</td><td>1.51</td><td>Reference</td></tr>
+        <tr><td>Naive</td><td>2.12</td><td>XGBoost lower, borderline (p = 0.05)</td></tr>
+        <tr><td>3-month moving average</td><td>2.19</td><td>XGBoost better (p = 0.007)</td></tr>
+        <tr><td>6-month moving average</td><td>2.25</td><td>XGBoost better (p = 0.0007)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">Paired tests are Wilcoxon signed-rank tests on errors matched by month. Several sit near the 0.05 line, and none of those near it would survive correction for multiple comparisons, so read the gaps as effect sizes. Cross-validated MAE over five expanding-window folds (2010 to 2026) is 2.08 ± 0.59, higher because the early folds train on little history.</p>
+    <div class="section-head reveal"><h2 class="headline">Do the intervals hold?</h2><p class="lede">The dashboard's intervals reach 80.0% and 90.0% coverage, but on the same residuals that set their bounds, so that does not show they are calibrated. The out-of-sample check builds each bound from earlier errors only, over 100 months.</p></div>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="result-table">
+        <thead><tr><th>Model</th><th>Coverage at 80%</th><th>Coverage at 90%</th></tr></thead>
+        <tbody>
+        <tr class="highlight"><td>XGBoost</td><td>83%</td><td>93%</td></tr>
+        <tr><td>SARIMA</td><td>80%</td><td>87%</td></tr>
+        <tr><td>Prophet</td><td>76%</td><td>86%</td></tr>
+        <tr><td>All six models, range</td><td>76% to 87%</td><td>86% to 96%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">With 100 months, each figure is uncertain by several points either way. This check used rolling-origin errors, so it does not test the dashboard's own band, which uses cross-validation bounds.</p>
+    <div class="section-head reveal"><h2 class="headline">How much does the window matter?</h2><p class="lede">In 119 fixed six-month hold-outs, the winner was not SARIMA, the leader over all 124 one-step forecasts, in 74% of windows. The top three models are nearly tied, so much of that is expected. A simple baseline won 31% of windows.</p></div>
+    <p class="viz-note reveal" style="max-width:720px;margin:0 auto">Weather was also tested and did not help: monthly weather features made the error slightly worse, even when the model was given the target month's actual weather (1.58 against 1.51 MAE). Daily, storm-level weather is untested.</p>
   </div>
 </section>
 
@@ -138,17 +156,17 @@
       <h2 class="headline">Project details.</h2>
     </div>
     <dl class="spec reveal">
-      <div class="spec-row"><dt>Data source</dt><dd>MTA Open Data, Staten Island Railway on-time performance (about 20 years of monthly records, 2006 to 2026)</dd></div>
-<div class="spec-row"><dt>Problem type</dt><dd>Time-series regression with recursive multi-step forecasting</dd></div>
-<div class="spec-row"><dt>Models compared</dt><dd>Linear Regression · Random Forest · XGBoost · SARIMA · Prophet · Naive · 3- &amp; 6-month moving averages</dd></div>
-<div class="spec-row"><dt>Headline finding</dt><dd>Under rolling-origin evaluation (119 one-step forecasts), XGBoost, SARIMA, and Prophet tie statistically at about 1.37 to 1.52 MAE, all roughly 30% better than baselines; an initial six-month hold-out's 18.7% XGBoost lead did not survive more data</dd></div>
-<div class="spec-row"><dt>Deliverables</dt><dd>Final report (Markdown and PDF), presentation deck, a deployed six-page Streamlit dashboard, and a pytest suite with GitHub Actions CI</dd></div>
-<div class="spec-row"><dt>Validation</dt><dd>Rolling-origin evaluation (119 one-step-ahead forecasts) plus 5-fold expanding-window time-series cross-validation (2010 to 2026)</dd></div>
-<div class="spec-row"><dt>Uncertainty</dt><dd>Residual-based prediction intervals: 79.5% / 89.7% actual coverage vs. 80% / 90% targets</dd></div>
-<div class="spec-row"><dt>Explainability</dt><dd>SHAP (SHapley Additive Explanations)</dd></div>
-<div class="spec-row"><dt>Key drivers found</dt><dd>Seasonality, delay rate, recent OTP momentum, rolling operational trends</dd></div>
-<div class="spec-row"><dt>Interface</dt><dd>Six-page Streamlit dashboard: Home, System Health, OTP Trends, AI Forecast, Scenario Lab, Research</dd></div>
-<div class="spec-row"><dt>Status</dt><dd>Pipeline, deployed dashboard, tests/CI, final report, and presentation complete; weather features and refined OTP risk classification are planned next</dd></div>
+      <div class="spec-row"><dt>Data source</dt><dd>MTA Open Data, Staten Island Railway on-time performance, monthly, January 2006 to November 2026</dd></div>
+      <div class="spec-row"><dt>Problem type</dt><dd>Time-series regression with recursive multi-step forecasting</dd></div>
+      <div class="spec-row"><dt>Models compared</dt><dd>Linear Regression · Random Forest · XGBoost · SARIMA · Prophet · Naive · 3- and 6-month moving averages</dd></div>
+      <div class="spec-row"><dt>Headline finding</dt><dd>On 124 one-step forecasts, XGBoost, SARIMA, and Prophet are tied at 1.37 to 1.51 MAE, 29% to 35% below the naive forecast (borderline for XGBoost)</dd></div>
+      <div class="spec-row"><dt>Deliverables</dt><dd>Final report (Markdown and PDF), presentation deck, a deployed six-page Streamlit dashboard, and a pytest suite with GitHub Actions CI</dd></div>
+      <div class="spec-row"><dt>Validation</dt><dd>Rolling-origin evaluation (124 forecasts), a window study, and 5-fold expanding-window cross-validation (2010 to 2026)</dd></div>
+      <div class="spec-row"><dt>Uncertainty</dt><dd>Residual-based intervals. In-sample coverage 80.0% and 90.0%; out-of-sample check for XGBoost 83% and 93%</dd></div>
+      <div class="spec-row"><dt>Explainability</dt><dd>SHAP (SHapley Additive Explanations)</dd></div>
+      <div class="spec-row"><dt>Key drivers found</dt><dd>Month and season, delay rate, recent OTP, rolling operational trends</dd></div>
+      <div class="spec-row"><dt>Interface</dt><dd>Six-page Streamlit dashboard: Home, System Health, OTP Trends, AI Forecast, Scenario Lab, Research</dd></div>
+      <div class="spec-row"><dt>Status</dt><dd>Pipeline, dashboard, tests, report, and presentation are complete. Weather was tested and did not help. Planned: refined risk classification and an automated monthly data refresh.</dd></div>
     </dl>
     <div class="chips reveal" style="margin-top:44px">
       <span class="chip">Python</span>
