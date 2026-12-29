@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data Portrait, Chinmay Naringrekar</title><meta name="robots" content="noindex"><meta name="theme-color" content="#123c9c">
+<title>Data Portrait, Chinmay Naringrekar</title><meta name="robots" content="noindex"><meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&display=swap">
 <style>
@@ -22,7 +22,7 @@ th{text-align:left;font-weight:inherit}
 .filter input{width:100%;height:2.75rem;cursor:grab}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style><style>
-:root{--cy:#123c9c;--deep:#0c2c78;--white:#eef5ff;--gold:#ffcb47;--pad:clamp(1.25rem,5vw,5.5rem)}
+:root{--cy:#000;--deep:#111;--white:#eef5ff;--gold:#ffcb47;--pad:clamp(1.25rem,5vw,5.5rem)}
 body{font:400 1.08rem/1.62 Anybody,system-ui,sans-serif;font-stretch:95%;color:var(--white)}
 html{background:var(--cy);scrollbar-color:var(--white) var(--deep)}::selection{background:var(--gold);color:var(--deep)}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -187,7 +187,7 @@ window.FACE="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
   function target() { if (one) return 0; var y = scrollY + innerHeight / 2; if (y <= mid[0]) return 0; for (var i = 0; i < mid.length - 1; i++) if (y < mid[i + 1]) { var f = (y - mid[i]) / (mid[i + 1] - mid[i]); return i + D.clamp((f - .3) / .4, 0, 1); } return mid.length - 1; }
   // Build the remaining shapes a few at a time while the page is idle.
   var todo = names.slice(); (window.requestIdleCallback || function (f) { return setTimeout(f, 60); })(function go() { var n = todo.shift(); if (n) { buf(n); (window.requestIdleCallback || setTimeout)(go); } });
-  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(18 / 255, 60 / 255, 156 / 255, 1);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 1);
   function spin(n, t) { return n === 'face' ? px * .55 : (n === 'globe' || n === 'disease-progression') ? t * .16 + px : Math.sin(t * .35) * .32 + px * .7; }
   var wake = D.loop(cv, function (t, dt) {
     if (!t0) t0 = t; var to = target(), k = 1 - Math.exp(-dt / 140); pos = first || D.still ? to : pos + (to - pos) * k; first = false; px += (mx - px) * .05; py += (my - py) * .05; ep += (epT - ep) * (D.still ? 1 : 1 - Math.exp(-dt / 150));
