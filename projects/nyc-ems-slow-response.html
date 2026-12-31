@@ -74,7 +74,8 @@
       <h2 class="headline">What the numbers say.</h2>
       <p class="lede">The chosen stacking ensemble on the frozen 2025 protected year, with each metric measured against a trivial baseline on the same rows.</p>
     </div>
-    <table class="result-table reveal">
+    <div class="reveal" style="overflow-x:auto">
+    <table class="result-table">
       <thead>
         <tr><th>Metric</th><th>Validation (folds 1 to 3)</th><th>2025 protected year</th><th>Trivial baseline</th></tr>
       </thead>
@@ -87,6 +88,7 @@
         <tr><td>Brier score</td><td>0.2369</td><td>0.2346</td><td>0.4014 <span>(lower is better)</span></td></tr>
       </tbody>
     </table>
+    </div>
     <p class="viz-note reveal">The edge is small but genuine: PR-AUC 0.5645 against a 0.4014 baseline (a 1.41&times; lift), and precision about 1.25 times the base rate. Every metric looks better on 2025, but that is the slow-response rate itself climbing from 0.2495 to 0.4014. The prevalence moved under a fixed threshold; the model did not get better. On the 2025 confusion matrix, false positives (431,595) come out almost even with true positives (431,923), so about half of what the model flags is a false alarm. It also never commits: no predicted probability goes above 0.8585 or below 0.1401. That is why it can rank incidents better than chance and still be a poor basis for any single decision.</p>
   </div>
 </section>
