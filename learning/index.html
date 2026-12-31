@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layerwise</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="bar"><a class="brand" href="index.html">Layerwise</a><div class="right"><span id="count"></span><button class="motion" id="motion" type="button" role="switch">Motion<i aria-hidden="true"></i></button></div></header>
+<main class="home">
+<div class="hero"><h1>Build your understanding, layer by layer</h1><p>Ten chapters, each resting on the one below. Every lesson explains one idea and lets you play with it.</p><a class="btn" id="go" href="lesson.html?l=tokens">Start: Tokens</a></div>
+<div><svg id="stack" role="group" aria-label="Chapters"></svg><p class="sr" id="live" aria-live="polite"></p><section class="chapter" id="chapter"></section></div>
+</main>
+<noscript><p>This site needs JavaScript. Turn it on and reload.</p></noscript>
+</div>
+<script src="js/core.js"></script>
+<script src="data/roadmap.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
