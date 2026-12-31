@@ -12,7 +12,7 @@
   --accent: var(--blue);
   --accent-soft: rgba(0, 113, 227, 0.14);
 
-  /* --- Aurora hues (drive the animated backdrop the glass refracts) --- */
+  /* --- Aurora hues (drive the still backdrop behind the glass) --- */
   /* Signature blue -> indigo. Kept in one family so the backdrop reads calm
      and the glass has a coherent tint to refract, not a rainbow. */
   /* R >= G on every stop so dim regions never lean cyan/teal. */
@@ -35,7 +35,6 @@
   --glass-bg-strong: rgba(255, 255, 255, 0.74);
   --glass-border: rgba(255, 255, 255, 0.9);
   --glass-edge: rgba(15, 20, 40, 0.08);
-  --glass-blur: 22px;
   --glass-hi: rgba(255, 255, 255, 0.85);   /* top specular sheen */
   --glass-spec: rgba(255, 255, 255, 0.9);  /* pointer highlight  */
   --glass-shadow: 0 1px 1px rgba(15, 20, 40, 0.04), 0 14px 40px rgba(15, 20, 40, 0.10);
@@ -53,7 +52,6 @@
 
   /* --- z-index scale --- */
   --z-aurora: 0;
-  --z-grain: 1;
   --z-base: 2;
   --z-nav: 100;
   --z-menu: 110;
@@ -79,7 +77,6 @@ html[data-theme="dark"] {
   --glass-bg-strong: rgba(24, 28, 44, 0.68);
   --glass-border: rgba(255, 255, 255, 0.16);
   --glass-edge: rgba(0, 0, 0, 0.5);
-  --glass-blur: 26px;
   --glass-hi: rgba(255, 255, 255, 0.5);
   --glass-spec: rgba(160, 195, 255, 0.55);
   --glass-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 18px 48px rgba(0, 0, 0, 0.55);
@@ -109,7 +106,9 @@ body {
   transition: background 0.5s var(--ease), color 0.5s var(--ease);
 }
 
-/* ---------- Ambient aurora backdrop (what the glass refracts) ---------- */
+/* ---------- Ambient aurora backdrop ----------
+   Keep it still, with no backdrop-filter on top: moving it re-blurs the whole
+   screen every frame, which left pages blank while scrolling on large displays. */
 .aurora {
   position: fixed; inset: -20vmax; z-index: var(--z-aurora);
   pointer-events: none; overflow: hidden;
@@ -119,27 +118,22 @@ body {
 .aurora .blob {
   content: ""; position: absolute; border-radius: 50%;
   mix-blend-mode: normal; opacity: 0.55;
-  will-change: transform;
 }
 .aurora::before {
   width: 60vmax; height: 60vmax; top: -10vmax; left: -8vmax;
   background: radial-gradient(circle at 30% 30%, rgba(var(--aurora-1), 0.9), transparent 62%);
-  animation: drift-a 34s var(--ease) infinite alternate;
 }
 .aurora::after {
   width: 55vmax; height: 55vmax; bottom: -12vmax; right: -6vmax;
   background: radial-gradient(circle at 60% 40%, rgba(var(--aurora-3), 0.85), transparent 62%);
-  animation: drift-b 42s var(--ease) infinite alternate;
 }
 .aurora .blob-1 {
   width: 46vmax; height: 46vmax; top: 28%; left: 42%;
   background: radial-gradient(circle at 50% 50%, rgba(var(--aurora-1), 0.85), transparent 60%);
-  animation: drift-c 38s var(--ease) infinite alternate;
 }
 .aurora .blob-2 {
   width: 40vmax; height: 40vmax; bottom: 6%; left: 8%;
   background: radial-gradient(circle at 50% 50%, rgba(var(--aurora-4), 0.6), transparent 60%);
-  animation: drift-d 48s var(--ease) infinite alternate;
 }
 /* Dark mode: brighter + more saturated so the near-black page has real light
    for the glass to refract, instead of a muddy almost-black backdrop.
@@ -154,20 +148,7 @@ html:not([data-theme="dark"]) .aurora::before,
 html:not([data-theme="dark"]) .aurora::after,
 html:not([data-theme="dark"]) .aurora .blob { opacity: 0.5; }
 
-@keyframes drift-a { from { transform: translate3d(0,0,0) scale(1); }      to { transform: translate3d(8vmax,6vmax,0) scale(1.18); } }
-@keyframes drift-b { from { transform: translate3d(0,0,0) scale(1.1); }    to { transform: translate3d(-7vmax,-5vmax,0) scale(0.9); } }
-@keyframes drift-c { from { transform: translate3d(0,0,0) scale(0.95); }   to { transform: translate3d(-6vmax,7vmax,0) scale(1.2); } }
-@keyframes drift-d { from { transform: translate3d(0,0,0) scale(1.05); }   to { transform: translate3d(6vmax,-6vmax,0) scale(0.92); } }
-
-/* Fine grain to keep the gradients from banding and read as "material" */
-.grain {
-  position: fixed; inset: 0; z-index: var(--z-grain); pointer-events: none;
-  opacity: 0.5; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-}
-html[data-theme="dark"] .grain { opacity: 0.35; }
-
-body > :where(:not(.aurora):not(.grain)) { position: relative; z-index: var(--z-base); }
+body > :where(:not(.aurora)) { position: relative; z-index: var(--z-base); }
 
 /* ---------- Accessibility: honor "Reduce Transparency" ----------
    Users who enable the OS setting get opaque surfaces and no blur, the same
@@ -182,12 +163,6 @@ body > :where(:not(.aurora):not(.grain)) { position: relative; z-index: var(--z-
     --glass-bg: #14171f;
     --glass-bg-strong: #171a23;
     --menu-bg: #0c0e15;
-  }
-  .glass, .nav, .footer, .tile, .skill-card, .feature, .hero-meta div,
-  .cred-list li, .chip, .btn-ghost, .theme-toggle, .badge, .result-table,
-  .pager a, .nav-links {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
   }
   .aurora { opacity: 0.35; }
 }
@@ -204,8 +179,6 @@ a:hover { text-decoration: underline; }
 .glass {
   position: relative;
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow),
     inset 0 1px 0 var(--glass-hi),
@@ -233,9 +206,7 @@ a:hover { text-decoration: underline; }
 .nav {
   position: sticky; top: 0; z-index: var(--z-nav);
   height: var(--nav-h);
-  background: var(--glass-bg-strong);
-  -webkit-backdrop-filter: saturate(150%) blur(20px);
-  backdrop-filter: saturate(150%) blur(20px);
+  background: var(--menu-bg);
   border-bottom: 1px solid var(--hairline);
   box-shadow: inset 0 1px 0 var(--glass-hi);
   transition: background 0.4s var(--ease), height 0.4s var(--ease), box-shadow 0.4s var(--ease);
@@ -264,7 +235,6 @@ html[data-theme="dark"] .nav.scrolled { box-shadow: inset 0 1px 0 var(--glass-hi
   display: inline-grid; place-items: center; cursor: pointer;
   color: var(--ink); border: 1px solid var(--glass-border);
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: inset 0 1px 0 var(--glass-hi);
   transition: transform 0.4s var(--ease-spring), background 0.3s var(--ease), color 0.3s var(--ease);
 }
@@ -342,7 +312,6 @@ h3.sub {
 .btn-ghost {
   color: var(--link); padding: 12px 22px; border-radius: 980px;
   border: 1px solid var(--glass-border); background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 var(--glass-hi);
 }
 .btn-ghost::after { content: " \2197"; }
@@ -362,8 +331,6 @@ h3.sub {
 .hero-meta div {
   text-align: center; padding: 20px 26px; border-radius: var(--radius-md);
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
   transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease);
@@ -393,10 +360,9 @@ h3.sub {
 .tile {
   --tint: var(--aurora-1);
   position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  isolation: isolate; /* keeps the ::before tint above the tile background */
   padding: clamp(32px, 4.5vw, 48px) clamp(26px, 4vw, 44px) clamp(36px, 5vw, 52px);
   background: var(--glass-bg); color: var(--ink);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
   display: flex; flex-direction: column; min-height: 380px;
@@ -449,12 +415,11 @@ h3.sub {
   text-transform: uppercase; padding: 5px 11px; border-radius: 980px;
   background: var(--accent-soft); color: var(--accent); margin-bottom: 14px;
   width: fit-content; border: 1px solid var(--glass-border);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
 .tile.span .badge { margin-left: auto; margin-right: auto; }
 .badge.wip { background: rgba(255, 149, 0, 0.16); color: #b25600; border-color: rgba(255,149,0,0.3); }
 html[data-theme="dark"] .badge.wip,
-.tile-dark .badge.wip, .dark .badge.wip { background: rgba(255,159,10,0.2); color: #ffb340; }
+.dark .badge.wip, .dark-hero .badge.wip { background: rgba(255,159,10,0.2); color: #ffb340; }
 
 /* Per-project tints -> drive the glow color only */
 .tile.tint-otp    { --tint: 56, 132, 255; }
@@ -602,8 +567,6 @@ html[data-theme="dark"] body.page-braindance .btn-primary { color: #111114; }
 .skill-card {
   position: relative; overflow: hidden;
   background: var(--glass-bg); border-radius: var(--radius-md); padding: 28px 24px;
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
   transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
@@ -624,8 +587,6 @@ html[data-theme="dark"] body.page-braindance .btn-primary { color: #111114; }
 .cred-list { list-style: none; display: grid; gap: 14px; }
 .cred-list li {
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
   border: 1px solid var(--glass-border);
   box-shadow: inset 0 1px 0 var(--glass-hi), 0 8px 24px rgba(0,0,0,0.18);
   border-radius: var(--radius-md); padding: 18px 22px;
@@ -642,7 +603,6 @@ html[data-theme="dark"] body.page-braindance .btn-primary { color: #111114; }
 /* ---------- Footer ---------- */
 .footer {
   background: var(--glass-bg-strong);
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   border-top: 1px solid var(--hairline);
   box-shadow: inset 0 1px 0 var(--glass-hi);
   padding: 28px 0; font-size: 12px; color: var(--ink-tertiary);
@@ -683,8 +643,6 @@ html[data-theme="dark"] body.page-braindance .btn-primary { color: #111114; }
 .feature {
   position: relative; overflow: hidden;
   background: var(--glass-bg); border-radius: var(--radius-md); padding: 30px 26px;
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  backdrop-filter: blur(18px) saturate(165%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
   transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
@@ -719,7 +677,6 @@ html[data-theme="dark"] body.page-braindance .btn-primary { color: #111114; }
   width: 100%; max-width: 720px; margin: 0 auto; border-collapse: separate; border-spacing: 0;
   font-size: 15px; border-radius: var(--radius-md); overflow: hidden;
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
 }
 .result-table th, .result-table td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--hairline); }
@@ -733,7 +690,6 @@ html[data-theme="dark"] body.page-braindance .btn-primary { color: #111114; }
 .chip {
   font-size: 14px; padding: 9px 18px; border-radius: 980px;
   background: var(--glass-bg); color: var(--ink); border: 1px solid var(--glass-border);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 var(--glass-hi);
   transition: transform 0.3s var(--ease-spring), background 0.25s var(--ease);
 }
@@ -752,7 +708,6 @@ html[data-theme="dark"] body.page-braindance .btn-primary { color: #111114; }
 .pager a {
   display: block; background: var(--glass-bg); border-radius: var(--radius-md);
   padding: 22px 24px; color: var(--ink);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
   transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease);
 }
@@ -765,22 +720,12 @@ html[data-theme="dark"] body.page-braindance .btn-primary { color: #111114; }
 .cta-band { text-align: center; }
 .cta-band .btn-row { justify-content: center; margin-top: 28px; }
 
-/* ---------- Reveal on scroll ---------- */
-.reveal {
-  opacity: 0; transform: translateY(26px);
-  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal.in { opacity: 1; transform: none; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
   .tile, .tile:hover, .skill-card:hover, .feature:hover, .hero-meta div:hover,
   .pager a:hover, .cred-list li:hover, .chip:hover, .btn:hover, .theme-toggle:hover {
     transition: none; transform: none;
   }
-  .aurora::before, .aurora::after, .aurora .blob { animation: none; }
   .tile::after, .skill-card::after, .glass-spec::before { display: none; }
 }
 
@@ -798,7 +743,6 @@ html[data-theme="dark"] body.page-braindance .btn-primary { color: #111114; }
   .nav-links {
     position: absolute; top: var(--nav-h); left: 0; right: 0;
     background: var(--menu-bg);
-    -webkit-backdrop-filter: blur(28px) saturate(150%); backdrop-filter: blur(28px) saturate(150%);
     flex-direction: column; gap: 0; padding: 8px 22px 18px;
     border-bottom: 1px solid var(--hairline);
     box-shadow: 0 18px 40px rgba(0,0,0,0.25);

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>F1 Pit Strategy ML: 2025 Season · Chinmay Naringrekar</title>
-<meta name="description" content="Can a model tell whether a driver will pit within 3 laps? A FastF1 pipeline over the 24 races of 2025 with race-aware validation. Modest baselines, poorly calibrated probabilities, and weather that did not clearly help.">
+<title>F1 Pit Strategy ML · Chinmay Naringrekar</title>
+<meta name="description" content="Can a model tell whether a Formula 1 driver will pit within 3 laps? Trained on three seasons, tested on all 23 races of 2026, with a live app that replays any 2025 race. Modest results, reported with their weak spots.">
 <meta name="color-scheme" content="dark light">
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <link rel="stylesheet" href="../css/style.css">
@@ -27,17 +27,17 @@
 </header>
 
 <div class="p-hero-bar">
-  <div class="wrap"><p class="breadcrumb dark-hero-wrap"><a href="../index.html">Portfolio</a> &nbsp;&rsaquo;&nbsp; F1 Pit Strategy ML: 2025 Season</p></div>
+  <div class="wrap"><p class="breadcrumb dark-hero-wrap"><a href="../index.html">Portfolio</a> &nbsp;&rsaquo;&nbsp; F1 Pit Strategy ML</p></div>
 </div>
 
 <section class="p-hero dark-hero">
   <div class="wrap">
     <span class="badge wip">Work in progress</span><br><p class="eyebrow">Machine Learning · Race Analytics</p>
-    <h1 class="display">F1 Pit Strategy ML: 2025 Season</h1>
-    <p class="lede">Can we predict whether a driver will pit in the next 3 laps, mostly from what's known up to the current lap? This pipeline tests that question on every race of the 2025 F1 season using FastF1 data. The answer so far: only weakly.</p>
+    <h1 class="display">F1 Pit Strategy ML</h1>
+    <p class="lede">Will this driver pit in the next 3 laps? A model trained on three seasons answers that on every lap, and a live app replays any 2025 race with its pit chances. On the 2026 season, which it never trained on, it beats always guessing the average rate in 20 of 23 races. Most of its alerts are still false alarms.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://github.com/naringrekarchinmay/f1-pit-strategy-ml" target="_blank" rel="noopener">GitHub Repo</a>
-      
+      <a class="btn btn-primary" href="https://f1-pit-strategy-ml.streamlit.app/" target="_blank" rel="noopener">Open the live app</a>
+      <a class="btn btn-ghost" href="https://github.com/naringrekarchinmay/f1-pit-strategy-ml" target="_blank" rel="noopener">GitHub Repo</a>
     </div>
   </div>
 </section>
@@ -45,9 +45,9 @@
 <section class="section">
   <div class="wrap-narrow">
     <div class="prose reveal">
-      <p>Pit strategy is one of the biggest levers a team controls during a race, and timing is most of it. When a driver comes in depends on tyre degradation, stint length, track position, and whether a safety car or VSC window just opened up. This project started as a Monaco 2025 lap-time case study and grew into a pipeline that loads any 2025 race.</p>
-      <p>It covers 24 races, roughly 26,700 laps, 21 drivers, and 10 teams. The pipeline puts lap data into one schema, builds features meant to avoid leakage (race progress, stint, tyre life, backward-looking pit history, track status), and trains three classifiers. Validation holds whole races out of training with <code>GroupShuffleSplit</code>, since shuffling rows would let the model see laps from the race it is tested on. Two features are not strictly known in the moment: total laps (and so lap percentage, the top-ranked feature) comes from the laps actually run, and the pit-lap flag describes the lap still in progress.</p>
-      <p>The dashboard has five pages: project overview, track explorer, strategy comparison, model predictions, and explainability. The original Monaco notebooks and data are still in the repository. These are exploratory baselines, not strategy software, and the app is not deployed.</p>
+      <p>Pit strategy is one of the biggest levers a team controls during a race, and timing is most of it. When a driver comes in depends on tyre wear, stint length, track position, what rivals have done, and whether a safety car just came out. This project started as a Monaco 2025 case study and grew into a pipeline covering four seasons.</p>
+      <p>The model learns from 53 races from 2023, 2024 and 2025. Six circuits are held out of training in every season, and all of 2026 is used only for testing. Whole races are held out because shuffling laps would let the model see the race it is being tested on. The rules and pass marks for each test were written down before scoring.</p>
+      <p>A few inputs use a little hindsight. Total laps, and so lap percentage, comes from the laps actually run, and whether a pit lane visit counts as a stop is confirmed on the next lap. This is an exploratory project, not strategy software.</p>
     </div>
   </div>
 </section>
@@ -55,17 +55,79 @@
 <section class="section gray">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow accent">Highlights</p>
-      <h2 class="headline">What it does.</h2>
+      <p class="eyebrow accent">The app</p>
+      <h2 class="headline">Replay a race, lap by lap.</h2>
+      <p class="lede">A six-page Streamlit app with a 3D car on a night track. Pick a race and a driver, and compare the model's pit chance with the real stops. These screenshots are from the live app.</p>
     </div>
+    <figure class="viz-frame reveal" style="background:transparent">
+      <img src="assets/f1/replay.webp" alt="Race replay page for Verstappen at Abu Dhabi, lap 20 of 58. The model gives a 33% chance of a stop within 3 laps. A line chart shows the chance above the dashed alert line for several laps before the real stop on lap 23." loading="lazy" width="2072" height="1295" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">Race replay: Verstappen in Abu Dhabi, a circuit held out of training. The alert starts well before the real stop on lap 23, so its earliest laps count as false alarms.</p>
+    <figure class="viz-frame reveal" style="background:transparent;margin-top:32px">
+      <img src="assets/f1/home.webp" alt="App home page with the headline Who pits in the next three laps, a 3D Formula 1 car, and season totals: 24 races, 26,689 lap records, 21 drivers and 728 pit stops, above a bar chart of stops per race." loading="lazy" width="2072" height="1295" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">Home: the 2025 season at a glance. Picking a bar opens that race in the replay.</p>
+    <figure class="viz-frame reveal" style="background:transparent;margin-top:32px">
+      <img src="assets/f1/explainability.webp" alt="Explainability page titled What drives the pit chance, with two bar charts. Stops compared with the field carries the most weight in the model, and lap percentage costs the most when shuffled." loading="lazy" width="2072" height="1295" style="width:100%;height:auto">
+    </figure>
+    <p class="viz-note reveal">Explainability: how much the model relies on each feature, and how much worse it gets when one is scrambled. The second chart uses a sample of all laps, including training races.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Results</p>
+      <h2 class="headline">Tested on a season it never saw.</h2>
+      <p class="lede">All 23 races of 2026. A lower Brier score is better, and a higher ROC-AUC is better.</p>
+    </div>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="result-table">
+        <thead><tr><th>Model</th><th>Brier</th><th>ROC-AUC</th><th>Laps with an alert</th><th>Alerts followed by a stop</th></tr></thead>
+        <tbody>
+        <tr class="highlight"><td>Deployed: 3 seasons, race gaps</td><td>0.0755</td><td>0.772</td><td>24%</td><td>22%</td></tr>
+        <tr><td>Before: 3 seasons, no race gaps</td><td>0.0775</td><td>0.755</td><td>35%</td><td>19%</td></tr>
+        <tr><td>Older: logistic regression, 2025 only</td><td>0.0802</td><td>0.699</td><td>39%</td><td>15%</td></tr>
+        <tr><td>Always guessing the average rate</td><td>0.0835</td><td>0.500</td><td>n/a</td><td>n/a</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">The deployed model is gradient boosting with calibrated scores. It raises an alert at a 12.5% chance, because a stop follows only about 9% of laps. That stricter line cut false alarms, and the price is that it now warns of 64% of stops instead of 75%.</p>
+    <div class="section-head reveal"><h2 class="headline">Where it falls short.</h2></div>
     <div class="feature-grid">
-      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🏁</div><h4>Project overview</h4><p>Season summary across 24 races: lap counts, drivers, teams, and pit-stop rates at a glance.</p></div>
-<div class="feature reveal"><div class="f-icon" aria-hidden="true">🗺️</div><h4>Track explorer</h4><p>Per-circuit pace, stint, and tyre-compound breakdowns for any track in the 2025 calendar.</p></div>
-<div class="feature reveal"><div class="f-icon" aria-hidden="true">🔁</div><h4>Strategy comparison</h4><p>Pit-stop counts and stint lengths side by side across tracks. Australia averages about 4.8 stops per driver; Singapore stints run closer to 28.6 laps.</p></div>
-<div class="feature reveal"><div class="f-icon" aria-hidden="true">🤖</div><h4>Pit-prediction model</h4><p>Logistic Regression, Random Forest, and Gradient Boosting compared on <code>will_pit_next_3_laps</code>, validated on whole held-out races. The dashboard uses logistic regression.</p></div>
-<div class="feature reveal"><div class="f-icon" aria-hidden="true">🔍</div><h4>Explainability</h4><p>Permutation importance ranks race-progress features highest: lap percentage, lap number, and stint. The scores were computed on a sample of all laps, including training races.</p></div>
-<div class="feature reveal"><div class="f-icon" aria-hidden="true">🧹</div><h4>Leakage guards</h4><p>Pit history only looks backward, pit-time columns are excluded, and the tests include leakage checks.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🔔</div><h4>Mostly false alarms</h4><p>On 2026, a stop follows 22% of the laps with an alert. The other 78% are false alarms.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">🇲🇨</div><h4>Monaco</h4><p>The model loses to the average rate at Monaco in all four seasons. In 2026 it also loses in Canada and Italy.</p></div>
+      <div class="feature reveal"><div class="f-icon" aria-hidden="true">📈</div><h4>High scores run high</h4><p>On 17 held-out races from 2023 to 2025, scores above 30% average 40%, but a stop followed 34% of the time.</p></div>
     </div>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">2026 has now been used three times: for the earlier model, for race gaps, and for the alert line. Another change to the model needs races that have not been used yet.</p>
+  </div>
+</section>
+
+<section class="section gray">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow accent">Data checks</p>
+      <h2 class="headline">Two mistakes worth catching.</h2>
+    </div>
+    <div class="prose reveal">
+      <p><strong>The duplicated Grand Prix.</strong> An early build asked FastF1 for "Great Britain" by name and got the Austrian Grand Prix, so one race was in the data twice under two names. One copy landed in training and the other in the held-out set, where it got a perfect F1. A perfect score is not believable for this problem, and that gave it away. Races are now matched to an exact calendar round.</p>
+      <p><strong>Pit stops that never happened.</strong> Canada showed 83 pit entries and Australia 82, too many for their fields. Most were cars following the safety car through the pit lane, or entering the pits on their last lap. Removing them took the 2025 season from 841 stops to 728. Five false stops remain in Australia, where the source data resets tyre age.</p>
+    </div>
+    <div class="section-head reveal" style="margin-top:72px"><h2 class="headline">Did weather help?</h2><p class="lede">Not clearly. In an earlier test on 2025 only, each of the 24 races was held out in turn. Differences are with weather minus without.</p></div>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="result-table">
+        <thead><tr><th>Model</th><th>Metric</th><th>Mean difference</th><th>Races better / worse / tied</th></tr></thead>
+        <tbody>
+        <tr><td>Logistic Regression</td><td>F1</td><td>-0.010</td><td>9 / 15 / 0</td></tr>
+        <tr><td>Logistic Regression</td><td>ROC-AUC</td><td>+0.000</td><td>9 / 15 / 0</td></tr>
+        <tr><td>Random Forest</td><td>F1</td><td>-0.080</td><td>5 / 15 / 4</td></tr>
+        <tr><td>Random Forest</td><td>ROC-AUC</td><td>+0.017</td><td>17 / 7 / 0</td></tr>
+        <tr><td>Gradient Boosting</td><td>F1</td><td>+0.021</td><td>7 / 9 / 8</td></tr>
+        <tr><td>Gradient Boosting</td><td>ROC-AUC</td><td>-0.003</td><td>9 / 15 / 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">The one clear gain is random forest ROC-AUC, but its F1 got clearly worse. The deployed model does not use weather.</p>
   </div>
 </section>
 
@@ -75,73 +137,37 @@
       <p class="eyebrow accent">Approach</p>
       <h2 class="headline">How it was built.</h2>
     </div>
-    <div class="steps"><div class="step reveal"><div class="step-num">01</div><div><h4>Data collection</h4><p>Pull lap timing, tyre/stint, pit, track-status, and weather data for every 2025 race via FastF1, resolved to an exact calendar round.</p></div></div>
-<div class="step reveal"><div class="step-num">02</div><div><h4>Standardization</h4><p>Combine per-race laps into a single 30-column schema, then build the combined all-tracks dataset (24 races, ~26,700 laps).</p></div></div>
-<div class="step reveal"><div class="step-num">03</div><div><h4>Feature engineering</h4><p>Build leakage-safe features: race progress, position, tyre/stint, pit history that only looks backward, and track-status flags.</p></div></div>
-<div class="step reveal"><div class="step-num">04</div><div><h4>Race-aware modeling</h4><p>Train Logistic Regression, Random Forest, and Gradient Boosting on <code>will_pit_next_3_laps</code>, validated with GroupShuffleSplit so entire races are held out.</p></div></div>
-<div class="step reveal"><div class="step-num">05</div><div><h4>Analysis & explainability</h4><p>Compare pit-stop counts and stint lengths across tracks, then rank features by permutation importance, with SHAP plots alongside.</p></div></div>
-<div class="step reveal"><div class="step-num">06</div><div><h4>Dashboard and CI</h4><p>Serve the results through a five-page Streamlit dashboard that shows guidance if a file is missing, with tests run by CI on every push and pull request.</p></div></div></div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><div><h4>Data collection</h4><p>Lap timing, tyres, pit stops and track status come from FastF1 for 2025 and from OpenF1 for 2023, 2024 and 2026, converted to one 30-column format.</p></div></div>
+      <div class="step reveal"><div class="step-num">02</div><div><h4>Cleaning</h4><p>Drop pit entries that are not real stops, then recount stops and stints. Stop counts matched in 6 of the 8 races loaded from both sources.</p></div></div>
+      <div class="step reveal"><div class="step-num">03</div><div><h4>Features</h4><p>Race progress, position, tyre age, stint, pit history, track status, gaps to the cars around, and rivals' stops. Most of the latest gain came from rivals' stops.</p></div></div>
+      <div class="step reveal"><div class="step-num">04</div><div><h4>Training</h4><p>Gradient boosting on 53 races, with scores calibrated on circuits the model had not seen.</p></div></div>
+      <div class="step reveal"><div class="step-num">05</div><div><h4>Testing</h4><p>Fixed pass marks, 17 held-out races from 2023 to 2025, and all of 2026.</p></div></div>
+      <div class="step reveal"><div class="step-num">06</div><div><h4>App and CI</h4><p>A Streamlit app on Streamlit Community Cloud, with tests run on every push and pull request.</p></div></div>
+    </div>
   </div>
 </section>
+
 <section class="section gray">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow accent">Results</p>
-      <h2 class="headline">Pit prediction on 6 held-out races.</h2>
-      <p class="lede">Gradient boosting has the best ROC-AUC (0.72). Logistic regression has the best F1 and recall, and is the model the dashboard uses.</p>
-    </div>
-    <div class="reveal" style="overflow-x:auto">
-      <table class="result-table">
-        <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead>
-        <tbody>
-        <tr class="highlight"><td>Logistic Regression</td><td>0.72</td><td>0.16</td><td>0.50</td><td>0.24</td><td>0.70</td></tr>
-        <tr><td>Random Forest</td><td>0.90</td><td>0.25</td><td>0.07</td><td>0.11</td><td>0.69</td></tr>
-        <tr><td>Gradient Boosting</td><td>0.89</td><td>0.22</td><td>0.07</td><td>0.11</td><td>0.72</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="viz-note reveal" style="max-width:720px;margin:18px auto 36px">Only about 8.5% of laps are positive, so the tree models' high accuracy mostly reflects the majority class. F1 and recall tell the truer story.</p>
-    <div class="section-head reveal"><h2 class="headline">Did weather help?</h2><p class="lede">Not clearly. Each lap got the latest weather reading at or before its start. Because one split of 6 races is thin evidence, the comparison was repeated holding out each of the 24 races in turn. Differences are with weather minus without.</p></div>
-    <div class="reveal" style="overflow-x:auto">
-      <table class="result-table">
-        <thead><tr><th>Model</th><th>Metric</th><th>Mean difference</th><th>Races better / worse / tied</th></tr></thead>
-        <tbody>
-        <tr><td>Logistic Regression</td><td>F1</td><td>-0.005</td><td>6 / 18 / 0</td></tr>
-        <tr><td>Logistic Regression</td><td>ROC-AUC</td><td>-0.001</td><td>8 / 16 / 0</td></tr>
-        <tr><td>Random Forest</td><td>F1</td><td>-0.081</td><td>5 / 16 / 3</td></tr>
-        <tr><td>Random Forest</td><td>ROC-AUC</td><td>+0.030</td><td>20 / 4 / 0</td></tr>
-        <tr><td>Gradient Boosting</td><td>F1</td><td>+0.024</td><td>9 / 8 / 7</td></tr>
-        <tr><td>Gradient Boosting</td><td>ROC-AUC</td><td>-0.012</td><td>10 / 14 / 0</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:18px auto 36px">The one clear gain is random forest ROC-AUC, but its F1 got clearly worse at the default threshold. The dashboard's model stays without weather. Nothing was tuned for either version.</p>
-    <div class="section-head reveal"><h2 class="headline">Threshold and calibration.</h2></div>
-    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:0 auto 18px">A threshold of 0.67 maximised F1 on the 18 training races, but on the 6 held-out races it did worse than 0.5: F1 fell from 0.242 to 0.201 and recall from 0.500 to 0.253. The app still uses 0.5.</p>
-    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:0 auto 36px">The probabilities are badly calibrated. The Brier score is 0.190, against 0.081 for always predicting the training pit rate, and the mean predicted probability is 36.1% where the observed rate is 8.9%. Balanced class weights push probabilities up, so read the output as a ranking score, not the chance of a pit stop.</p>
-    <div class="section-head reveal"><h2 class="headline">The duplicated Grand Prix.</h2></div>
-    <p class="viz-note reveal" style="font-size:15px;line-height:1.6;text-align:left;color:var(--ink-secondary);max-width:720px;margin:0 auto">An early build asked FastF1 for "Great Britain" by name and got the Austrian Grand Prix, so one race was in the data twice under two names. Holding out whole races did not stop this, because the grouping goes by name. One copy landed in training and the other in the held-out set, where it got a perfect F1. A perfect score is not believable for this problem, and that is what gave the duplicate away. The cause and fix are recorded in commit <code>abba647</code>. The outputs from before the fix were not committed. Races are now resolved to an exact calendar round. No automated test yet checks for two races with identical laps.</p>
-  </div>
-</section>
-<section class="section">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow accent">At a glance</p>
       <h2 class="headline">Project details.</h2>
     </div>
     <dl class="spec reveal">
-      <div class="spec-row"><dt>Data source</dt><dd>FastF1, 2025 F1 season: 24 races, about 26,700 laps, 21 drivers, 10 teams</dd></div>
-      <div class="spec-row"><dt>Problem type</dt><dd>Binary classification: will a driver pit within the next 3 laps</dd></div>
-      <div class="spec-row"><dt>Best scores</dt><dd>Gradient boosting has the best ROC-AUC (0.72); logistic regression has the best F1 (0.24) and is the model the dashboard uses</dd></div>
-      <div class="spec-row"><dt>Key features</dt><dd>Lap percentage, lap number, stint, pit-stop count so far, total laps</dd></div>
-      <div class="spec-row"><dt>Weather</dt><dd>Tested on 24 held-out races; did not clearly help</dd></div>
-      <div class="spec-row"><dt>Interface</dt><dd>Five-page Streamlit dashboard, runs locally; not deployed</dd></div>
-      <div class="spec-row"><dt>Roadmap</dt><dd>Recalibrate the probabilities and test across seasons; then per-track models and a pit-window recommendation layer</dd></div>
-      <div class="spec-row"><dt>Status</dt><dd>Work in progress, with tests and CI. Exploratory baselines, not strategy software.</dd></div>
+      <div class="spec-row"><dt>Data</dt><dd>77,760 laps from 70 races in 2023 to 2025, plus 26,905 laps from 23 races in 2026 for testing</dd></div>
+      <div class="spec-row"><dt>Question</dt><dd>Will this driver pit within the next 3 laps?</dd></div>
+      <div class="spec-row"><dt>Model</dt><dd>Calibrated gradient boosting, alert at a 12.5% chance</dd></div>
+      <div class="spec-row"><dt>Test on 2026</dt><dd>Brier 0.0755 against 0.0835 for the average rate; ROC-AUC 0.772</dd></div>
+      <div class="spec-row"><dt>Top features</dt><dd>Lap percentage, stops compared with the field, hard tyres, pit lap flag, share of the field that has stopped</dd></div>
+      <div class="spec-row"><dt>App</dt><dd><a href="https://f1-pit-strategy-ml.streamlit.app/" target="_blank" rel="noopener">f1-pit-strategy-ml.streamlit.app</a>, six pages, replays the 2025 season</dd></div>
+      <div class="spec-row"><dt>Data credit</dt><dd>2025 from <a href="https://docs.fastf1.dev/" target="_blank" rel="noopener">FastF1</a>. 2023, 2024 and 2026 from <a href="https://openf1.org/" target="_blank" rel="noopener">OpenF1</a>, converted, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></dd></div>
+      <div class="spec-row"><dt>Status</dt><dd>Work in progress. Further model changes need races not used so far. Not strategy software.</dd></div>
     </dl>
     <div class="chips reveal" style="margin-top:44px">
       <span class="chip">Python</span>
 <span class="chip">FastF1</span>
+<span class="chip">OpenF1</span>
 <span class="chip">Pandas</span>
 <span class="chip">NumPy</span>
 <span class="chip">Scikit-learn</span>
@@ -154,13 +180,13 @@
   </div>
 </section>
 
-<section class="section gray cta-band">
+<section class="section cta-band">
   <div class="wrap reveal">
     <h2 class="headline">Want the full story?</h2>
-    <p class="lede" style="margin-top:14px">The complete code, notebooks, and documentation are on GitHub.</p>
+    <p class="lede" style="margin-top:14px">Replay a race in the live app, or read the code, test rules and full results on GitHub.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://github.com/naringrekarchinmay/f1-pit-strategy-ml" target="_blank" rel="noopener">GitHub Repo</a>
-      
+      <a class="btn btn-primary" href="https://f1-pit-strategy-ml.streamlit.app/" target="_blank" rel="noopener">Open the live app</a>
+      <a class="btn btn-ghost" href="https://github.com/naringrekarchinmay/f1-pit-strategy-ml" target="_blank" rel="noopener">GitHub Repo</a>
     </div>
   </div>
 </section>

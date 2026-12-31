@@ -1,6 +1,6 @@
 /* ==========================================================================
    Chinmay Naringrekar — Portfolio · interaction layer
-   Liquid Glass: theming, ambient backdrop, motion
+   Liquid Glass: theming, ambient backdrop
    ========================================================================== */
 (function () {
   'use strict';
@@ -8,17 +8,13 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
 
-  /* ---------- Ambient aurora + grain backdrop ---------- */
-  // Injected once, shared by every page. The glass surfaces refract this.
+  /* ---------- Ambient aurora backdrop ---------- */
+  // Injected once, shared by every page.
   if (!document.querySelector('.aurora')) {
     var aurora = document.createElement('div');
     aurora.className = 'aurora';
     aurora.setAttribute('aria-hidden', 'true');
     aurora.innerHTML = '<span class="blob blob-1"></span><span class="blob blob-2"></span>';
-    var grain = document.createElement('div');
-    grain.className = 'grain';
-    grain.setAttribute('aria-hidden', 'true');
-    document.body.prepend(grain);
     document.body.prepend(aurora);
   }
 
@@ -82,30 +78,6 @@
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  /* ---------- Scroll reveal with directional stagger ---------- */
-  var targets = document.querySelectorAll('.reveal');
-  if (!reduced && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        // Stagger siblings that enter together (tiles, cards, steps…).
-        var el = e.target;
-        var siblings = el.parentElement
-          ? Array.prototype.filter.call(el.parentElement.children, function (c) {
-              return c.classList && c.classList.contains('reveal') && !c.classList.contains('in');
-            })
-          : [el];
-        var idx = siblings.indexOf(el);
-        el.style.setProperty('--reveal-delay', (idx > 0 ? Math.min(idx, 6) * 80 : 0) + 'ms');
-        el.classList.add('in');
-        io.unobserve(el);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    targets.forEach(function (t) { io.observe(t); });
-  } else {
-    targets.forEach(function (t) { t.classList.add('in'); });
   }
 
   /* ---------- Pointer-tracked specular highlight ---------- */
